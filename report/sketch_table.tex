@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Person & Near BG & Distant BG \\
+\midrule
+Raw sketch & 21.35 & 15.42 & 17.52 \\
+Global L0 & 17.10 & 9.66 & 10.41 \\
+Hard L0 & 20.68 & 9.48 & 10.40 \\
+Soft L0 & 20.52 & 11.09 & 10.40 \\
+Composite & 21.34 & 11.29 & 10.41 \\
+Bilateral & 15.37 & 8.53 & 8.46 \\
+TV-L1 & 17.04 & 9.61 & 10.16 \\
+\bottomrule
+\end{tabular}
+\caption{Canny edge density (\% of region pixels) at the 50\% background-smoothing target; 20 images, 16 equally weighted scene groups, thresholds 60/120. Near BG is within 16 pixels outside the person; distant BG is beyond 32 pixels. An 8-pixel image border is excluded. These are line-density measurements, not quality scores.}
+\label{tab:sketch}
+\end{table}

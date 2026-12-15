@@ -1,0 +1,104 @@
+{
+  "source": "Xu et al. (2011), Section 4.2 / Figure 13",
+  "reproduction": "Conceptual application reproduction; renderer settings are project choices, not exact author settings.",
+  "thresholds": [
+    [
+      30,
+      60
+    ],
+    [
+      60,
+      120
+    ],
+    [
+      90,
+      180
+    ]
+  ],
+  "main_threshold": [
+    60,
+    120
+  ],
+  "grayscale": "OpenCV RGB2GRAY, clipped float32; Canny input rounded uint8",
+  "canny_aperture": 3,
+  "canny_L2gradient": true,
+  "stroke_length_px": 5,
+  "stroke_probability": 0.55,
+  "position_jitter_px": 0.5,
+  "angle_jitter_radians": 0.12,
+  "sobel_scale": 0.125,
+  "gradient_darkness_scale": 0.25,
+  "seed": 2831,
+  "foreground_ratio": 0.2,
+  "exterior_halo_px": 16,
+  "excluded_border_px": 8,
+  "scene_weighting": "equal means of per-scene image means",
+  "support": {
+    "0.5": [
+      "outdoor_monkey_wrench_01",
+      "outdoor_cirque_du_soleil_01",
+      "outdoor_iron_cross_01",
+      "indoor_blue_01",
+      "outdoor_whiskey_rail_01",
+      "outdoor_mtb_whistler_02",
+      "ski_01",
+      "ski_02",
+      "ski_07",
+      "outdoor_plumbers_crack_03",
+      "outdoor_trance_space_01",
+      "outdoor_the_cooper_problem_01",
+      "indoor_white_01",
+      "outdoor_throng_01",
+      "outdoor_up_in_smoke_01",
+      "outdoor_whiskey_rail_03",
+      "outdoor_smoke_bluff_01",
+      "outdoor_under_the_falls_01",
+      "outdoor_zero_zero_01",
+      "outdoor_stinger_left_01"
+    ],
+    "0.7": [
+      "outdoor_monkey_wrench_01",
+      "outdoor_iron_cross_01",
+      "indoor_blue_01",
+      "outdoor_whiskey_rail_01",
+      "outdoor_mtb_whistler_02",
+      "ski_01",
+      "ski_07",
+      "outdoor_plumbers_crack_03",
+      "outdoor_trance_space_01",
+      "outdoor_the_cooper_problem_01",
+      "outdoor_throng_01",
+      "outdoor_up_in_smoke_01",
+      "outdoor_whiskey_rail_03",
+      "outdoor_smoke_bluff_01",
+      "outdoor_under_the_falls_01",
+      "outdoor_zero_zero_01",
+      "outdoor_stinger_left_01"
+    ]
+  },
+  "source_sha256": {
+    "outdoor_monkey_wrench_01": "c3b4f191199545b8e612cd5cf427484aff2a3a22fefef8c620222b3e8b3cf3c9",
+    "outdoor_cirque_du_soleil_01": "c15e64084dc5285edc5c8113227c766306de32380f1577cb85f076e16f665aae",
+    "outdoor_iron_cross_01": "9bb5a5709216b4448640252582335f19fa19373273251dd242acf782eb126be1",
+    "indoor_blue_01": "2688233f0724fca7964a662d313a8dccdf72578b0d514a5c64e7fbfaa9bfd720",
+    "outdoor_whiskey_rail_01": "dec4f47a7b38531d6a3fb78f38ccfd343c2080e9920f334373bc1fb4aee757e4",
+    "outdoor_mtb_whistler_02": "caa637fb0cbf3828e04ecae1db86f0d88026b7f26dbcb7a114e54ea580f53cfa",
+    "ski_01": "a05424d5faddd319916be5f852a5f32ffc4ce2d0816ddd3e07689bfd86b35701",
+    "ski_02": "148e3511d2b495c97bbd742afa8fad2017c3307b2b93420603fea8d12f4f546d",
+    "ski_07": "7d33022cee7a9985312c4709a1f96a33e2f84009b14386b39cf39735b3b2c6d0",
+    "outdoor_plumbers_crack_03": "a9e87a3d3a490276c9d4435dc15634b59c00bcf37a66f544c847d8a776a4b8ff",
+    "outdoor_trance_space_01": "85e34aa153b4cfc57ce257964be18101d71e03d8bccd39f5e8191a3ce0f688e3",
+    "outdoor_the_cooper_problem_01": "a7381aa6b340d63bde0da30f9152c39b47ac836f882e2ac7b0b5542cf56c2755",
+    "indoor_white_01": "ddda052b9949610b76e11b366cab5fc7c83d54c2bdfe72988f517111dec69136",
+    "outdoor_throng_01": "994e1381af0dc0e5faec215985d03651e7215491a4a119827f33d116406fcc43",
+    "outdoor_up_in_smoke_01": "bf067961ed4c4984fbb412516f34a3ff08873b5069420ebbc4db04f0641bc886",
+    "outdoor_whiskey_rail_03": "accf37cdf4e7b6735761dfeb799bf12bc9caae5dcbb2702f555ff44fa956c440",
+    "outdoor_smoke_bluff_01": "b4ec30f7dff110d6800336366eba023f3070131c08f4c99870153df8db996bf4",
+    "outdoor_under_the_falls_01": "d8af100406062b1094062a798a6b457776b941a7885886d389c96cebce8a1308",
+    "outdoor_zero_zero_01": "92fc12dd9083a9081f374d0926089aee63c837ea86b05173c108fb2fcdaac28f",
+    "outdoor_stinger_left_01": "01e3ac6f8419bcc4b408588bf3c5a1c9574d837d01426ca3fcef119cf7cb4b2c"
+  },
+  "numpy_version": "2.5.3",
+  "opencv_version": "5.0.0",
+  "limitation": "Edge density measures sparsity, not edge correctness, action recognition, or aesthetic quality."
+}

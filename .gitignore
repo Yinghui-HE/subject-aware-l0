@@ -30,3 +30,4 @@ __pycache__/
 /prototypes/
 /experiments/results_20
 /experiments/diagnostics/*/
+/experiments/sketch_results/renders/

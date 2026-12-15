@@ -39,6 +39,24 @@ Browse [all 20 seven-column comparisons](experiments/gallery/index.html)
 ![Stinger Left: original and six methods](experiments/gallery/outdoor_stinger_left_01.jpg)
 ![Ski: original and six methods](experiments/gallery/ski_01.jpg)
 
+## Pencil-sketch application
+
+The same six smoothing outputs feed one fixed edge detector and seeded tangent-stroke
+renderer, following the application idea in Xu et al., Section 4.2. The experiment
+covers all 20 images at the 50% target and the 17 common matched images at 70%:
+**259 sketches, 777 detector measurements**, with three shared Canny thresholds.
+
+![Sports pencil sketches](report/figures/sketch_comparison.png)
+![Sketch action-detail comparison](report/figures/sketch_details.png)
+
+Browse the [37 full comparison panels](experiments/sketch_results/gallery/index.html)
+locally, or read the [protocol and interpretation](docs/sketch.md) and
+[scene-balanced measurements](experiments/sketch_results/summary.csv).
+Hard/soft keep more person lines than global L0, while soft also keeps more nearby
+background lines across the tested thresholds. Line density is not an aesthetic
+score; strong filtering can remove useful anatomy. The selected figures illustrate
+both readable simplification and failures, while all eligible images enter the data.
+
 ## Install and test
 
 From the repository root, use Python 3.10 or newer:
@@ -66,6 +84,8 @@ python scripts/run_evaluation.py --manifest experiments/manifest_20.csv --config
 python experiments/analyze.py
 python experiments/diagnostics.py
 python experiments/figures.py
+python experiments/sketch.py
+python experiments/sketch_figures.py
 ```
 
 The runner records input hashes, versions, all grid metrics, matched selections
@@ -121,6 +141,8 @@ replace the strength-matched evaluation configuration.
 | `src/subject_aware_l0/l0.py` | Original and weighted L0, FFT updates |
 | `src/subject_aware_l0/weights.py` | Hard/soft protection and penalty maps |
 | `src/subject_aware_l0/baselines.py` | Bilateral, TV-L1 and compositing |
+| `src/subject_aware_l0/sketch.py` | Fixed Canny and seeded tangent-stroke renderer |
+| `experiments/sketch.py`, `experiments/sketch_figures.py` | Complete sketch study and report figures |
 | `src/subject_aware_l0/metrics.py` | Person, background and boundary proxies |
 | `scripts/run_evaluation.py` | Parameter grids, calibration and aggregation |
 | `experiments/figures.py` | Current report figures and 20-image gallery |

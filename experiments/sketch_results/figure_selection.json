@@ -1,0 +1,45 @@
+{
+  "basis": "Qualitative selection after viewing all 20 soft results and six-method panels; all eligible images remain in the aggregates and gallery.",
+  "examples": [
+    {
+      "image_id": "outdoor_whiskey_rail_01",
+      "target": 0.7,
+      "label": "Whiskey Rail (70%)",
+      "crop": null
+    },
+    {
+      "image_id": "outdoor_throng_01",
+      "target": 0.7,
+      "label": "Throng (70%)",
+      "crop": null
+    },
+    {
+      "image_id": "ski_02",
+      "target": 0.5,
+      "label": "Ski 02 (50%)",
+      "crop": null
+    },
+    {
+      "image_id": "outdoor_stinger_left_01",
+      "target": 0.7,
+      "label": "Stinger Left (70%)",
+      "crop": [
+        75,
+        395,
+        230,
+        510
+      ]
+    },
+    {
+      "image_id": "indoor_blue_01",
+      "target": 0.7,
+      "label": "Indoor blue (70%)",
+      "crop": [
+        175,
+        50,
+        340,
+        165
+      ]
+    }
+  ]
+}

@@ -4,9 +4,9 @@
 - [x] Evaluate 20 inputs with fixed masks and background-only calibration.
 - [x] Add foreground control, exterior-texture and mask-sensitivity diagnostics.
 - [x] Update approved closeups, quantitative tables, critical review and future work.
-- [x] Update Overleaf, compile and inspect the nine-page PDF.
+- [x] Update Overleaf, compile and inspect the expanded PDF.
 - [x] Include the public GitHub link, inputs, masks, metrics and reproduction commands.
-- [ ] Review the separate sketch prototype before extending formal experiments.
+- [x] Evaluate sketches with all six methods, detector sensitivity, figures and analysis.
 - [ ] Submit the final PDF on Canvas.
 
 The rubric permits a repository/project-page link in the PDF instead of a
