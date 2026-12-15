@@ -1,0 +1,47 @@
+{
+  "image_id": "outdoor_plumbers_crack_03",
+  "scene_id": "red_rock_plumbers_crack",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/outdoor_plumbers_crack_03.png",
+  "source_sha256": "db7912c8dda8032ce74baba69bcd36a27fe5193c481a738a42887fe56a6efba6",
+  "processed_shape": [
+    640,
+    427,
+    3
+  ],
+  "processed_image_sha256": "27f38747a8883822cc5eed0aa8afc66b96e8dd04c8970fd834580d2f67864378",
+  "mask_sha256": "191c30bc04b5483082b4d15581afdbb2399da217718e22cac942726093a904fe",
+  "model": "SAM ViT-B",
+  "device": "cpu",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "numpy": "2.5.3",
+  "opencv": "5.0.0",
+  "segmentation_input": "original-resolution crop with 20% context around prompted box",
+  "roi_source_xyxy": [
+    121,
+    279,
+    304,
+    801
+  ],
+  "source_shape": [
+    885,
+    591,
+    3
+  ],
+  "prompts_in_crop_pixels": {
+    "box_xyxy": [
+      26.75,
+      75.0,
+      156.76999999999998,
+      446.69999999999993
+    ]
+  },
+  "mask_mapping": "insert into source-size zero canvas; INTER_NEAREST to processed size",
+  "previous_metadata": "outputs/masks_v1/outdoor_plumbers_crack_03/metadata.json",
+  "previous_metadata_sha256": "0e86e69ba16ed38ddf5a2a73a3a0b2f1196be99abb56d3d4b953c4b804b7ac95",
+  "sam_score": 0.8208680152893066,
+  "mask_review_status": "pending",
+  "mask_fraction": 0.02576844262295082,
+  "input_review_sha256": "00c4df2d052a50a56fe7c20f2b880caabe6f0ce7e58437ae19e3e1ff7abcec29"
+}

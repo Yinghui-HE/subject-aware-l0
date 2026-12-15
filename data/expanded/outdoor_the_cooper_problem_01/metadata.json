@@ -1,0 +1,47 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_the_cooper_problem_01",
+  "scene_id": "pawtuckaway_the_cooper_problem",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/outdoor_the_cooper_problem_01.png",
+  "source_sha256": "4f6b38f1e43fa213a887dcfbb0e1c436b728e60e4462eb26b51308f7078865cc",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "processed_image_sha256": "dbc4db2ae475f37d3e1a26afbfb61a8d30e847c6e33eec02638379a3b47d6154",
+  "mask_sha256": "0a209b8342f2127949f0a41446daa6ebdd5738f949e0489b2a858d8bb1ca3cd1",
+  "prompts": {
+    "box_xyxy": [
+      54.0,
+      352.0,
+      251.99999999999997,
+      518.4000000000001
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9462890028953552,
+  "mask_fraction": 0.040013020833333336,
+  "inference_seconds": 1.396320584230125,
+  "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+  "renamed_from": {
+    "image_id": "crop_IMG_0927",
+    "scene_id": "forest_boulder_b",
+    "source_image": "data/photo_pool/prepared/crop_IMG_0927.png"
+  },
+  "route_name": "The Cooper Problem",
+  "location": "Pawtuckaway, NH",
+  "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+  "current_candidate_manifest": "data/candidates.csv",
+  "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+}

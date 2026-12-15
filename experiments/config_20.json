@@ -1,0 +1,75 @@
+{
+  "protocol": "Exploratory 20-image review: rho=0.2, broader lambda range through 0.2 and TV-L1 through 0.08; background-only matching; no visual selection of numeric winners.",
+  "calibration_steps": 4,
+  "calibration_goal_gap": 0.01,
+  "targets": [
+    0.5,
+    0.7
+  ],
+  "match_tolerance": 0.05,
+  "lambda_grid": [
+    0.0005,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "foreground_ratio": 0.2,
+  "soft_radius_px": 16,
+  "kappa": 2.0,
+  "beta_max": 100000.0,
+  "bilateral": {
+    "diameter": 31,
+    "sigma_space": 10,
+    "sigma_colors": [
+      0.03,
+      0.06,
+      0.12,
+      0.24,
+      0.48,
+      0.96
+    ]
+  },
+  "tvl1": {
+    "fidelities": [
+      0.08,
+      0.15,
+      0.3,
+      0.5,
+      0.8,
+      1.2,
+      2.0,
+      3.0
+    ],
+    "iterations": 100
+  },
+  "metrics": {
+    "boundary_band_px": 8,
+    "background_exclusion_px": 32,
+    "border_band_px": 8,
+    "edge_threshold": 0.00392156862745098
+  },
+  "development_ablation": {
+    "lambda_background": 0.02,
+    "foreground_ratios": [
+      0.0,
+      0.05,
+      0.2
+    ],
+    "soft_radii_px": [
+      8,
+      16,
+      32
+    ]
+  },
+  "limitations": [
+    "Exploratory extension and parameter revision, not an unseen test set.",
+    "Original nine-image study remains a separate historical reference.",
+    "Shared-image support and equal scene weighting; scene groups are conservative, not independent samples.",
+    "Person masks are approximate, with known hair and fine-boundary omissions.",
+    "All metrics are editing proxies; low MAE and high detail reduction alone are not aesthetic quality."
+  ]
+}

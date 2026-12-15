@@ -1,0 +1,76 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "fddfdb688f44e581514c78f1e1c970c5963dfaef63b66905decc478d204d8074",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_whiskey_rail_03",
+  "scene_id": "moes_valley_whiskey_rail",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/outdoor_whiskey_rail_03.png",
+  "source_sha256": "287e6d28fe600da72384459d07a728cbe183d5d6b6a8bdd259b449017706d7a3",
+  "processed_shape": [
+    640,
+    427,
+    3
+  ],
+  "processed_image_sha256": "e2ff17c25afefea9c9b0bbc924d5cf4bc27d494ca7c6c8d97df73e33ae87af18",
+  "mask_sha256": "5b9ad00cfd94bc4f7d582f25ff1e841606b8be584b5a1a019a50919d08834d35",
+  "prompts": {
+    "box_xyxy": [
+      64.05,
+      0.0,
+      345.87,
+      576.0
+    ],
+    "points_xy": [
+      [
+        157.99,
+        403.2
+      ],
+      [
+        179.34,
+        307.2
+      ],
+      [
+        260.46999999999997,
+        518.4000000000001
+      ],
+      [
+        260.46999999999997,
+        211.20000000000002
+      ],
+      [
+        222.04000000000002,
+        275.2
+      ],
+      [
+        140.91,
+        390.4
+      ],
+      [
+        162.26,
+        454.4
+      ]
+    ],
+    "point_labels": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9760848879814148,
+  "mask_fraction": 0.18047057962529273,
+  "inference_seconds": 1.3325299173593521,
+  "notes": "New upload; box is an initial visual prompt, not reviewed. Active climber only; SAM pending. Monochrome source. Foreground points added after overlay review to recover hair/clothing; not ground truth. Further visible limb/hair prompts; negative pad points on Whiskey 01."
+}

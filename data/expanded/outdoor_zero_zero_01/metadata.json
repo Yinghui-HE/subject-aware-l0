@@ -1,0 +1,66 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "60f8eb6fad4dd5c945d0690eb02598e346059b62fff65e657b79982d1c51eac7",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_zero_zero_01",
+  "scene_id": "squamish_zero_zero",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_zero_zero_01.png",
+  "source_sha256": "37b3c769ea342bf9d043da559ef13d830eccfa9a4ac80c4562f4f4e9b812d0ab",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "processed_image_sha256": "542d3131daedbf7bdb4471f68c1bc68d51b9f7596040fbea8120e60c92759d95",
+  "mask_sha256": "b6b6e78343f2a1a02302f2486a09e842602aec2070ff147cc44031233320a82d",
+  "prompts": {
+    "box_xyxy": [
+      96.93,
+      416.0,
+      211.81,
+      524.8
+    ],
+    "points_xy": [
+      [
+        143.6,
+        448.0
+      ],
+      [
+        143.6,
+        473.6
+      ],
+      [
+        118.47,
+        486.4
+      ],
+      [
+        183.09,
+        499.20000000000005
+      ],
+      [
+        157.96,
+        422.40000000000003
+      ]
+    ],
+    "point_labels": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9309635162353516,
+  "mask_fraction": 0.014284470752089136,
+  "inference_seconds": 1.3150377497076988,
+  "notes": "Exploratory extension; manually prompted person-only SAM mask; review pending."
+}

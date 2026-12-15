@@ -1,0 +1,61 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "60f8eb6fad4dd5c945d0690eb02598e346059b62fff65e657b79982d1c51eac7",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_under_the_falls_01",
+  "scene_id": "shannon_falls_under_the_falls",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_under_the_falls_01.png",
+  "source_sha256": "34402d1d6e6e7ce26e2db26bf2616971cccf8268ea1f83a5f7ca78487e4be7e4",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "processed_image_sha256": "20bd36350223fbe6078e655ab064dc734d5babd16a1d0e9583e188604b0eeea3",
+  "mask_sha256": "6c6cfa60bf2025f8d414632bf799f668978bb8f52a827a3aac95c7e172d49e72",
+  "prompts": {
+    "box_xyxy": [
+      247.70999999999998,
+      422.40000000000003,
+      294.38,
+      518.4000000000001
+    ],
+    "points_xy": [
+      [
+        262.07,
+        454.4
+      ],
+      [
+        269.25,
+        480.0
+      ],
+      [
+        276.43,
+        499.20000000000005
+      ],
+      [
+        247.70999999999998,
+        473.6
+      ]
+    ],
+    "point_labels": [
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9198207259178162,
+  "mask_fraction": 0.00402158774373259,
+  "inference_seconds": 1.3261377923190594,
+  "notes": "Exploratory extension; manually prompted person-only SAM mask; review pending."
+}

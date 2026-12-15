@@ -1,0 +1,61 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "ccd82ea5f39ab3c6c934d53279bd4a80f8712cf57d034f6fc1388bde5e44fd8a",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_throng_01",
+  "scene_id": "pawtuckaway_throng",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/outdoor_throng_01.png",
+  "source_sha256": "7753df8a376cefceed8a0950423bfddd95c4894b44b8c9bcb3debba32a78b047",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "processed_image_sha256": "c17bb46892170a45449ce84212b4d2f94791501459b660153493cb6d61265d89",
+  "mask_sha256": "2b95e4736638782894b91e8b0f12e24d275c63ca88dad96edaa820c06c0f55c0",
+  "prompts": {
+    "box_xyxy": [
+      72.0,
+      217.60000000000002,
+      302.4,
+      409.6
+    ],
+    "points_xy": [
+      [
+        237.60000000000002,
+        281.6
+      ],
+      [
+        244.8,
+        326.4
+      ]
+    ],
+    "point_labels": [
+      1,
+      1
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9430269002914429,
+  "mask_fraction": 0.05290364583333333,
+  "inference_seconds": 1.321398583240807,
+  "notes": "Prompt revision after visual review of v1: recover hair/clothing or reject attached background. Requires another visual review.",
+  "renamed_from": {
+    "image_id": "crop_IMG_0932",
+    "scene_id": "forest_boulder_c",
+    "source_image": "data/photo_pool/prepared/crop_IMG_0932.png"
+  },
+  "route_name": "Throng",
+  "location": "Pawtuckaway, NH",
+  "candidate_manifest_at_inference": "outputs/masks_v2/candidates_at_inference.csv",
+  "current_candidate_manifest": "data/mask_prompt_revisions.csv",
+  "current_candidate_sha256": "8e552139e4896bf5cd893be492ed2021c959cd1ba3534500a52ba10abaea79b1"
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "target": 0.5,
+    "common_images": [
+      "indoor_blue_01",
+      "indoor_white_01",
+      "outdoor_cirque_du_soleil_01",
+      "outdoor_iron_cross_01",
+      "outdoor_monkey_wrench_01",
+      "outdoor_mtb_whistler_02",
+      "outdoor_plumbers_crack_03",
+      "outdoor_smoke_bluff_01",
+      "outdoor_stinger_left_01",
+      "outdoor_the_cooper_problem_01",
+      "outdoor_throng_01",
+      "outdoor_trance_space_01",
+      "outdoor_under_the_falls_01",
+      "outdoor_up_in_smoke_01",
+      "outdoor_whiskey_rail_01",
+      "outdoor_whiskey_rail_03",
+      "outdoor_zero_zero_01",
+      "ski_01",
+      "ski_02",
+      "ski_07"
+    ],
+    "excluded_images": []
+  },
+  {
+    "target": 0.7,
+    "common_images": [
+      "indoor_blue_01",
+      "outdoor_iron_cross_01",
+      "outdoor_monkey_wrench_01",
+      "outdoor_mtb_whistler_02",
+      "outdoor_plumbers_crack_03",
+      "outdoor_smoke_bluff_01",
+      "outdoor_stinger_left_01",
+      "outdoor_the_cooper_problem_01",
+      "outdoor_throng_01",
+      "outdoor_trance_space_01",
+      "outdoor_under_the_falls_01",
+      "outdoor_up_in_smoke_01",
+      "outdoor_whiskey_rail_01",
+      "outdoor_whiskey_rail_03",
+      "outdoor_zero_zero_01",
+      "ski_01",
+      "ski_07"
+    ],
+    "excluded_images": [
+      "indoor_white_01",
+      "outdoor_cirque_du_soleil_01",
+      "ski_02"
+    ]
+  }
+]

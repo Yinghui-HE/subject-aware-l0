@@ -1,0 +1,47 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_trance_space_01",
+  "scene_id": "hammond_pond_trance_space",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/outdoor_trance_space_01.png",
+  "source_sha256": "0a9e1ee86f2a656199863c44f3a92d0123d05ca43ca7136ecdbe8f0529f336e1",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "processed_image_sha256": "ab790421960f670348c442912b41efdf1ed36757a4d22952bc6a9fb53e152433",
+  "mask_sha256": "21253f494b06b11e20c853121336e5eef8d2aff86753c1f3151e0f019af9dc16",
+  "prompts": {
+    "box_xyxy": [
+      97.2,
+      262.4,
+      212.39999999999998,
+      448.0
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9643264412879944,
+  "mask_fraction": 0.02718315972222222,
+  "inference_seconds": 1.40824537537992,
+  "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+  "renamed_from": {
+    "image_id": "crop_IMG_0926",
+    "scene_id": "forest_boulder_a",
+    "source_image": "data/photo_pool/prepared/crop_IMG_0926.png"
+  },
+  "route_name": "Trance Space",
+  "location": "Hammond Pond, MA",
+  "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+  "current_candidate_manifest": "data/candidates.csv",
+  "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+}

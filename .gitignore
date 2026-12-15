@@ -23,3 +23,10 @@ __pycache__/
 /report/*.out
 /report/*.synctex.gz
 /report/main.pdf
+
+/review/
+/RESUME.md
+/report_check/
+/prototypes/
+/experiments/results_20
+/experiments/diagnostics/*/

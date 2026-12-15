@@ -1,0 +1,68 @@
+[
+  {
+    "choice": "A",
+    "image_id": "outdoor_whiskey_rail_01",
+    "label": "Hand / taped fingers",
+    "xyxy": [
+      300,
+      115,
+      480,
+      275
+    ]
+  },
+  {
+    "choice": "B",
+    "image_id": "indoor_blue_01",
+    "label": "Arms / climbing holds",
+    "xyxy": [
+      180,
+      55,
+      335,
+      155
+    ]
+  },
+  {
+    "choice": "C",
+    "image_id": "outdoor_throng_01",
+    "label": "Hands / sleeves / rock",
+    "xyxy": [
+      210,
+      205,
+      310,
+      315
+    ]
+  },
+  {
+    "choice": "D",
+    "image_id": "outdoor_mtb_whistler_02",
+    "label": "Helmet / gloves / handlebar",
+    "xyxy": [
+      170,
+      285,
+      295,
+      355
+    ]
+  },
+  {
+    "choice": "E",
+    "image_id": "ski_01",
+    "label": "Face / glove / jacket",
+    "xyxy": [
+      235,
+      380,
+      315,
+      475
+    ]
+  },
+  {
+    "choice": "F",
+    "image_id": "outdoor_stinger_left_01",
+    "label": "Hands / hat / sleeve",
+    "xyxy": [
+      90,
+      405,
+      225,
+      495
+    ]
+  }
+]

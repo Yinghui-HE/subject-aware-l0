@@ -1,0 +1,71 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "60f8eb6fad4dd5c945d0690eb02598e346059b62fff65e657b79982d1c51eac7",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_stinger_left_01",
+  "scene_id": "squamish_stinger_left",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_stinger_left_01.png",
+  "source_sha256": "f86775ed073ef4d0832f535463dfb99b8dd8cc0935cb832b8afbb03b83e85950",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "processed_image_sha256": "f2d0662827341638a5222fd95f3eb55c2b8a07d7217201c3dd3d143b18a9d5c8",
+  "mask_sha256": "190dd27915679ebe2e0cf1e9e8d9aecfce40bf47ad10e4c87c5b33df88002145",
+  "prompts": {
+    "box_xyxy": [
+      57.44,
+      409.6,
+      218.99,
+      544.0
+    ],
+    "points_xy": [
+      [
+        175.91,
+        460.79999999999995
+      ],
+      [
+        165.14000000000001,
+        499.20000000000005
+      ],
+      [
+        107.7,
+        492.8
+      ],
+      [
+        71.8,
+        473.6
+      ],
+      [
+        129.24,
+        435.20000000000005
+      ],
+      [
+        208.22,
+        435.20000000000005
+      ]
+    ],
+    "point_labels": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.953070342540741,
+  "mask_fraction": 0.030588440111420614,
+  "inference_seconds": 1.3019874170422554,
+  "notes": "Exploratory extension; manually prompted person-only SAM mask; review pending."
+}

@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "protocol": "Exploratory 20-image review: rho=0.2, broader lambda range through 0.2 and TV-L1 through 0.08; background-only matching; no visual selection of numeric winners.",
+  "config": {
+    "protocol": "Exploratory 20-image review: rho=0.2, broader lambda range through 0.2 and TV-L1 through 0.08; background-only matching; no visual selection of numeric winners.",
+    "calibration_steps": 4,
+    "calibration_goal_gap": 0.01,
+    "targets": [
+      0.5,
+      0.7
+    ],
+    "match_tolerance": 0.05,
+    "lambda_grid": [
+      0.0005,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "foreground_ratio": 0.2,
+    "soft_radius_px": 16,
+    "kappa": 2.0,
+    "beta_max": 100000.0,
+    "bilateral": {
+      "diameter": 31,
+      "sigma_space": 10,
+      "sigma_colors": [
+        0.03,
+        0.06,
+        0.12,
+        0.24,
+        0.48,
+        0.96
+      ]
+    },
+    "tvl1": {
+      "fidelities": [
+        0.08,
+        0.15,
+        0.3,
+        0.5,
+        0.8,
+        1.2,
+        2.0,
+        3.0
+      ],
+      "iterations": 100
+    },
+    "metrics": {
+      "boundary_band_px": 8,
+      "background_exclusion_px": 32,
+      "border_band_px": 8,
+      "edge_threshold": 0.00392156862745098
+    },
+    "development_ablation": {
+      "lambda_background": 0.02,
+      "foreground_ratios": [
+        0.0,
+        0.05,
+        0.2
+      ],
+      "soft_radii_px": [
+        8,
+        16,
+        32
+      ]
+    },
+    "limitations": [
+      "Exploratory extension and parameter revision, not an unseen test set.",
+      "Original nine-image study remains a separate historical reference.",
+      "Shared-image support and equal scene weighting; scene groups are conservative, not independent samples.",
+      "Person masks are approximate, with known hair and fine-boundary omissions.",
+      "All metrics are editing proxies; low MAE and high detail reduction alone are not aesthetic quality."
+    ]
+  },
+  "identity": {
+    "review/config_20.json": "01da33c3891b3af2bf237b91b6d2592d2cc3ca64dbb7beecad50915351315c83",
+    "review/manifest_20.csv": "2fe52202d8bc1bea9cb53a863338b37af67957d7a0092209a9de2420b1b6be67",
+    "review/run_review.py": "6fe9ae40fd85fa55235f698aee5ffc53da52431556ca9f1803620e7e03e84fd2",
+    "scripts/run_evaluation.py": "c59575e90ec65cb880975df181b205c50ceaf7b762d199453471c31073a555b5",
+    "src/subject_aware_l0/__init__.py": "cf37f5b433487814c7917bc2469a7ab3f42b2a45f2ea6b1e91132f730133f4a9",
+    "src/subject_aware_l0/_validation.py": "e8eb73283eb8dd9d0e4b2fd1353d41f295f65d3f7b12eda51efa59d767bbb813",
+    "src/subject_aware_l0/baselines.py": "c6b9673b09e5eea64a82355a16fa00cf89977922033c32df450d9a26bd8d20ea",
+    "src/subject_aware_l0/experiments.py": "08c591d476648b6da28238cb2933d568af887254748191fcff4261eddd31ad31",
+    "src/subject_aware_l0/l0.py": "9b20dc05e3c4bf70bcf9ddb31382be4b6680891dd7046de984124b4f3db03369",
+    "src/subject_aware_l0/masks.py": "9c664cd41a50f7ac592fbbfc918d92078cafc388ad9263551e21b713a77b0fe9",
+    "src/subject_aware_l0/metrics.py": "736be422e2a8a8a8a321c7952000d81d31980a913295d33838aff58e89a265ca",
+    "src/subject_aware_l0/weights.py": "8d6c1f893e1c7067bc6aa95084ea9a63a89ae95700e9925798242d9dc220f750"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "opencv": "5.0.0"
+  },
+  "image_count": 20,
+  "scene_count": 16,
+  "grid_outputs": 1453,
+  "selected_outputs": 240
+}

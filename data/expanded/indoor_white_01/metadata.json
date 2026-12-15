@@ -1,0 +1,47 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "indoor_white_01",
+  "scene_id": "gym_session_unconfirmed",
+  "split": "unassigned",
+  "source_image": "data/photo_pool/prepared/indoor_white_01.png",
+  "source_sha256": "ee46bad21937a2d18535fd642ea9dca626273d1b274a767924f6de0712e16b79",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "processed_image_sha256": "c1164ba53abf9dbd841b2fd2f98e23e447e90fc2ca4f0dfd95204a760b5a0602",
+  "mask_sha256": "d3f796322bcd4ddfa23540ce9983d9b04459ee61b61147607402ff0971eafbc5",
+  "prompts": {
+    "box_xyxy": [
+      61.2,
+      230.39999999999998,
+      208.79999999999998,
+      416.0
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.9592833518981934,
+  "mask_fraction": 0.024839409722222223,
+  "inference_seconds": 1.347180375829339,
+  "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+  "renamed_from": {
+    "image_id": "crop_IMG_0930",
+    "scene_id": "gym_session_unconfirmed",
+    "source_image": "data/photo_pool/prepared/crop_IMG_0930.png"
+  },
+  "route_name": "Indoor white",
+  "location": "Unspecified indoor gym",
+  "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+  "current_candidate_manifest": "data/candidates.csv",
+  "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+}

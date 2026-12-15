@@ -1,0 +1,61 @@
+{
+  "model": "SAM ViT-B",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "max_side": 640,
+  "resize": "OpenCV INTER_AREA",
+  "threads": 4,
+  "candidate_sha256": "60f8eb6fad4dd5c945d0690eb02598e346059b62fff65e657b79982d1c51eac7",
+  "mask_review_status": "pending",
+  "purpose": "candidate_mask_preparation_not_final_evaluation",
+  "image_id": "outdoor_smoke_bluff_01",
+  "scene_id": "squamish_smoke_bluff",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_smoke_bluff_01.png",
+  "source_sha256": "dadbd9e00c7b38a3dccd877ed88d66631c3653061591c94129e4a1a86348e798",
+  "processed_shape": [
+    640,
+    480,
+    3
+  ],
+  "processed_image_sha256": "8f29326a9054989a9c1de54b93e8e1ea0b400486f195eff73beae24d2caa6b5b",
+  "mask_sha256": "9bc2a3976fd07a920e966ea4b44b537b9d4e87f5c7796624c854214392f10c18",
+  "prompts": {
+    "box_xyxy": [
+      153.6,
+      262.4,
+      230.39999999999998,
+      364.79999999999995
+    ],
+    "points_xy": [
+      [
+        187.20000000000002,
+        281.6
+      ],
+      [
+        187.20000000000002,
+        300.79999999999995
+      ],
+      [
+        201.6,
+        332.8
+      ],
+      [
+        216.0,
+        345.6
+      ]
+    ],
+    "point_labels": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "prompt_source": "manual box/points from displayed photo; not ground truth",
+  "sam_score": 0.911937952041626,
+  "mask_fraction": 0.006429036458333333,
+  "inference_seconds": 2.13151637557894,
+  "notes": "Exploratory extension; manually prompted person-only SAM mask; review pending."
+}
