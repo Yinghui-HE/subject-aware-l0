@@ -5,6 +5,14 @@ Yinghui (Linda) He
 Can person and background simplification be controlled separately, and what
 costs do protection halos and mask errors introduce?
 
+## View results online
+
+No download or Python setup is needed.
+
+- [Smoothing gallery: 20 photographs, original + six methods](https://yinghui-he.github.io/subject-aware-l0/experiments/gallery/)
+- [Pencil-sketch gallery: 37 matched comparison panels](https://yinghui-he.github.io/subject-aware-l0/experiments/sketch_results/gallery/)
+- [Read the report PDF](https://yinghui-he.github.io/subject-aware-l0/report/Subject_Aware_L0_Report.pdf)
+
 ## Results
 
 - Original 2D L0/FFT implementation: independent dense-solve validation and
@@ -31,8 +39,7 @@ not an aesthetic ranking. Imperfect masks and the climbing-heavy sample limit co
 ![Indoor and ski details](report/figures/sport_details.png)
 ![All 20 inputs](report/figures/dataset_20.jpg)
 
-Browse [all 20 seven-column comparisons](experiments/gallery/index.html)
-(download the repository and open the HTML locally). Examples:
+Browse [all 20 seven-column comparisons online](https://yinghui-he.github.io/subject-aware-l0/experiments/gallery/). Examples:
 
 ![Whiskey Rail: original and six methods](experiments/gallery/outdoor_whiskey_rail_01.jpg)
 ![Throng: original and six methods](experiments/gallery/outdoor_throng_01.jpg)
@@ -49,8 +56,8 @@ covers all 20 images at the 50% target and the 17 common matched images at 70%:
 ![Sports pencil sketches](report/figures/sketch_comparison.png)
 ![Sketch action-detail comparison](report/figures/sketch_details.png)
 
-Browse the [37 full comparison panels](experiments/sketch_results/gallery/index.html)
-locally, or read the [protocol and interpretation](docs/sketch.md) and
+Browse the [37 full comparison panels online](https://yinghui-he.github.io/subject-aware-l0/experiments/sketch_results/gallery/),
+or read the [protocol and interpretation](docs/sketch.md) and
 [scene-balanced measurements](experiments/sketch_results/summary.csv).
 Hard/soft keep more person lines than global L0, while soft also keeps more nearby
 background lines across the tested thresholds. Line density is not an aesthetic
