@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subject-aware-l0"
+version = "0.1.0"
+description = "Subject-aware L0 smoothing experiments"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "opencv-python-headless>=4.8,<6"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.7,<4", "Pillow>=10,<13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

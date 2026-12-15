@@ -1,1 +1,1 @@
-"""Formal project scaffold; algorithm implementations are pending validation."""
+"""Subject-aware L0 smoothing and controlled comparison baselines."""

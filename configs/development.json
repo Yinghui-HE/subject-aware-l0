@@ -1,41 +1,14 @@
 {
-  "status": "scaffold_only_unvalidated",
+  "status": "completed_see_configs_evaluation_json",
   "split": "dev",
   "manifest": "data/manifest.csv",
-  "output_root": "outputs",
-  "seed": 0,
-  "processing": {
-    "max_side": 640,
-    "color_space": "display_rgb",
-    "core_range": [0.0, 1.0]
-  },
   "methods": [
     "global_l0",
     "weighted_l0_hard",
     "weighted_l0_soft",
     "composite_l0",
     "bilateral",
-    "tvl1_per_channel",
-    "composite_bilateral",
-    "composite_tvl1"
+    "tvl1_per_channel"
   ],
-  "l0_draft_grid": {
-    "lambda_background": [0.005, 0.01, 0.02, 0.04],
-    "lambda_foreground": [0.0001, 0.001],
-    "soft_radius_px": [8, 16, 32],
-    "kappa": 2.0,
-    "beta_max": 100000.0,
-    "boundary": "periodic"
-  },
-  "baseline_grids": {
-    "bilateral": null,
-    "tvl1_per_channel": null
-  },
-  "evaluation": {
-    "subject_change": "TBD",
-    "background_detail": "TBD",
-    "boundary_band_px": null,
-    "strength_matching": "TBD_on_development_scenes",
-    "aggregation": "scene"
-  }
+  "evaluation_config": "configs/evaluation.json"
 }

@@ -1,0 +1,22 @@
+{
+  "lambda_background": 0.02,
+  "lambda_foreground": 0.001,
+  "soft_radius_px": 16,
+  "kappa": 2.0,
+  "beta_max": 100000.0,
+  "bilateral": {
+    "diameter": 19,
+    "sigma_color": 0.15,
+    "sigma_space": 6
+  },
+  "tvl1": {
+    "fidelity": 1.0,
+    "iterations": 100
+  },
+  "metrics": {
+    "boundary_band_px": 8,
+    "background_exclusion_px": 32,
+    "border_band_px": 8,
+    "edge_threshold": 0.00392156862745098
+  }
+}
