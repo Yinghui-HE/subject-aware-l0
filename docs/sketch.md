@@ -63,8 +63,9 @@ Composite copies person RGB, but detector neighborhoods and hysteresis can still
 change edge pixels around a mask boundary.
 
 Whiskey Rail and Throng show readable simplification of rock texture. Ski 02
-has an already uniform background and smaller differences. Stinger Left and
-indoor blue illustrate detail retention and over-simplification. Examples were
+has an already uniform background and smaller differences. Ski 01 and Whistler
+helmet/shoulder crops illustrate person-detail retention and the additional
+nearby texture retained by soft weighting and composite. Examples were
 selected visually for explanation; all eligible images stay in the aggregates
 and gallery. Figure selection is recorded in `figure_selection.json`.
 

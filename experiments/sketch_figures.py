@@ -20,17 +20,21 @@ choices = [
     dict(image_id='outdoor_whiskey_rail_01', target=.7, label='Whiskey Rail (70%)', crop=None),
     dict(image_id='outdoor_throng_01', target=.7, label='Throng (70%)', crop=None),
     dict(image_id='ski_02', target=.5, label='Ski 02 (50%)', crop=None),
-    dict(image_id='outdoor_stinger_left_01', target=.7, label='Stinger Left (70%)', crop=[75, 395, 230, 510]),
-    dict(image_id='indoor_blue_01', target=.7, label='Indoor blue (70%)', crop=[175, 50, 340, 165]),
+    dict(image_id='ski_01', target=.7, label='Ski 01 (70%)', crop=[222, 366, 329, 490]),
+    dict(image_id='outdoor_mtb_whistler_02', target=.7, label='Whistler (70%)', crop=[170, 280, 302, 365]),
 ]
 (DATA / 'figure_selection.json').write_text(json.dumps(dict(
-    basis='Qualitative selection after viewing all 20 soft results and six-method panels; all eligible images remain in the aggregates and gallery.',
+    basis='Full-image examples selected for interpretability; Ski 01 and Whistler detail crops selected after reviewing all 20 cases and approved by the author; all eligible images remain in the aggregates and gallery.',
     examples=choices), indent=2) + '\n')
-for rows, name, height in [(choices[:3], 'sketch_comparison', 6.1), (choices[3:], 'sketch_details', 2.9)]:
-    fig, axes = plt.subplots(len(rows), 7, figsize=(11.6, height), squeeze=False)
+manifest = {r['image_id']: r for r in csv.DictReader((ROOT / 'experiments/manifest_20.csv').open())}
+for rows, name, height in [(choices[:3], 'sketch_comparison', 6.1), (choices[3:], 'sketch_details', 3.9)]:
+    columns = METHODS if name == 'sketch_comparison' else ['photo'] + METHODS[1:5]
+    labels = LABELS if name == 'sketch_comparison' else ['Photo'] + LABELS[1:5]
+    fig, axes = plt.subplots(len(rows), len(columns), figsize=(11.6, height), squeeze=False)
     for i, row in enumerate(rows):
-        for j, method in enumerate(METHODS):
-            im = Image.open(DATA / 'renders' / row['image_id'] / f"{row['target']:.2f}_{method}.png")
+        for j, method in enumerate(columns):
+            path = ROOT / manifest[row['image_id']]['image_path'] if method == 'photo' else DATA / 'renders' / row['image_id'] / f"{row['target']:.2f}_{method}.png"
+            im = Image.open(path)
             if row['crop']:
                 im = im.crop(row['crop'])
             ax = axes[i, j]
@@ -40,7 +44,7 @@ for rows, name, height in [(choices[:3], 'sketch_comparison', 6.1), (choices[3:]
             for sp in ax.spines.values():
                 sp.set_visible(False)
             if i == 0:
-                ax.set_title(LABELS[j], fontsize=10)
+                ax.set_title(labels[j], fontsize=10)
         axes[i, 0].set_ylabel(row['label'], fontsize=9)
     fig.subplots_adjust(left=.04, right=.998, bottom=.015, top=.92, wspace=.035, hspace=.10)
     fig.savefig(OUT / f'{name}.png', dpi=220, facecolor='white')

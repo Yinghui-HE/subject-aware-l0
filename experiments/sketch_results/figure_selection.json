@@ -1,5 +1,5 @@
 {
-  "basis": "Qualitative selection after viewing all 20 soft results and six-method panels; all eligible images remain in the aggregates and gallery.",
+  "basis": "Full-image examples selected for interpretability; Ski 01 and Whistler detail crops selected after reviewing all 20 cases and approved by the author; all eligible images remain in the aggregates and gallery.",
   "examples": [
     {
       "image_id": "outdoor_whiskey_rail_01",
@@ -20,25 +20,25 @@
       "crop": null
     },
     {
-      "image_id": "outdoor_stinger_left_01",
+      "image_id": "ski_01",
       "target": 0.7,
-      "label": "Stinger Left (70%)",
+      "label": "Ski 01 (70%)",
       "crop": [
-        75,
-        395,
-        230,
-        510
+        222,
+        366,
+        329,
+        490
       ]
     },
     {
-      "image_id": "indoor_blue_01",
+      "image_id": "outdoor_mtb_whistler_02",
       "target": 0.7,
-      "label": "Indoor blue (70%)",
+      "label": "Whistler (70%)",
       "crop": [
-        175,
-        50,
-        340,
-        165
+        170,
+        280,
+        302,
+        365
       ]
     }
   ]
