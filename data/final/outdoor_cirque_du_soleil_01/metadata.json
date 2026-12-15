@@ -1,0 +1,244 @@
+{
+  "image_id": "outdoor_cirque_du_soleil_01",
+  "scene_id": "red_rock_cirque_du_soleil",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_cirque_du_soleil_01.png",
+  "source_sha256": "a58a26f423a7fcd5485f3a3d5bd9d686416621b703ee6c93c33c5aa2cb816131",
+  "processed_image_sha256": "131a2e491e9c26ddac1030e39bbec759f932be2f604d15e545bf1dc8cbd38b7b",
+  "mask_sha256": "92ee135748ee562ef286890ef8f95b6c8c418a3810b71c56f1ab645da6e550ad",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "parent_sam_metadata": {
+    "image_id": "outdoor_cirque_du_soleil_01",
+    "scene_id": "red_rock_cirque_du_soleil",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/outdoor_cirque_du_soleil_01.png",
+    "source_sha256": "a58a26f423a7fcd5485f3a3d5bd9d686416621b703ee6c93c33c5aa2cb816131",
+    "processed_shape": [
+      640,
+      359,
+      3
+    ],
+    "processed_image_sha256": "131a2e491e9c26ddac1030e39bbec759f932be2f604d15e545bf1dc8cbd38b7b",
+    "mask_sha256": "3b8c6a868a762e01c7afefd8aa39c9b926cef2c48f0e8a6bc26b7942e1260cac",
+    "model": "SAM ViT-B",
+    "device": "cpu",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "numpy": "2.5.3",
+    "opencv": "5.0.0",
+    "segmentation_input": "original-resolution crop with 20% context around prompted box",
+    "roi_source_xyxy": [
+      176,
+      555,
+      375,
+      978
+    ],
+    "source_shape": [
+      1257,
+      706,
+      3
+    ],
+    "prompts_in_crop_pixels": {
+      "box_xyxy": [
+        28.74000000000001,
+        60.930000000000064,
+        169.94,
+        362.61
+      ],
+      "points_xy": [
+        [
+          99.33999999999997,
+          136.35000000000002
+        ],
+        [
+          99.33999999999997,
+          224.34000000000003
+        ],
+        [
+          169.94,
+          73.5
+        ],
+        [
+          73.0,
+          182.0
+        ],
+        [
+          75.99999999999997,
+          207.0
+        ],
+        [
+          91.0,
+          234.0
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "mask_mapping": "insert into source-size zero canvas; INTER_NEAREST to processed size",
+    "input_review_sha256": "df64fbd9ed4f4b89c93b8f25dadefdeedf130cf9278dbd4779fe2fca4a382cc7",
+    "prompt_overrides": {
+      "points_normalized": [
+        [
+          0.3526912181303116,
+          0.5863166268894192
+        ],
+        [
+          0.35694050991501414,
+          0.6062052505966588
+        ],
+        [
+          0.3781869688385269,
+          0.6276849642004774
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1
+      ]
+    },
+    "prompts": {
+      "box_xyxy": [
+        104.11,
+        313.6,
+        175.91,
+        467.2
+      ],
+      "points_xy": [
+        [
+          140.01,
+          352.0
+        ],
+        [
+          140.01,
+          396.8
+        ],
+        [
+          175.91,
+          320.0
+        ],
+        [
+          126.61614730878186,
+          375.24264120922834
+        ],
+        [
+          128.14164305949006,
+          387.9713603818616
+        ],
+        [
+          135.76912181303115,
+          401.7183770883055
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "previous_metadata": "outputs/masks_roi/outdoor_cirque_du_soleil_01/metadata.json",
+    "previous_metadata_sha256": "3ecfc9d733da1ac64a254f914535feb26fc8a3cbbb7bc2aa7a4c5a1dffb33aca",
+    "sam_score": 0.9573582410812378,
+    "mask_review_status": "pending",
+    "mask_fraction": 0.015020020891364902
+  },
+  "parent_mask_sha256": "3b8c6a868a762e01c7afefd8aa39c9b926cef2c48f0e8a6bc26b7942e1260cac",
+  "postprocessing": [
+    {
+      "operation": "manual_polygon_union",
+      "source_shape": [
+        1257,
+        706
+      ],
+      "vertices_source_xy": [
+        [
+          315,
+          667
+        ],
+        [
+          315,
+          679
+        ],
+        [
+          335,
+          695
+        ],
+        [
+          350,
+          685
+        ],
+        [
+          365,
+          674
+        ],
+        [
+          385,
+          658
+        ],
+        [
+          400,
+          648
+        ],
+        [
+          406,
+          640
+        ],
+        [
+          401,
+          632
+        ],
+        [
+          395,
+          631
+        ],
+        [
+          386,
+          637
+        ],
+        [
+          376,
+          644
+        ],
+        [
+          363,
+          648
+        ],
+        [
+          355,
+          655
+        ],
+        [
+          348,
+          658
+        ],
+        [
+          333,
+          662
+        ],
+        [
+          320,
+          665
+        ]
+      ],
+      "resampling": "INTER_NEAREST to 359 x 640",
+      "added_pixels": 549,
+      "reason": "Include the extended sleeve, forearm, wrist and visible hand; source-image boundary inspection."
+    }
+  ],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Body SAM mask with a bounded manual addition for the extended arm. Thin fingers, hair and contact boundaries remain uncertain.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

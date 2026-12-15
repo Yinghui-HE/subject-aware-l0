@@ -1,0 +1,10 @@
+image_id,scene_id,selection_status,reason,review_status
+outdoor_monkey_wrench_01,red_rock_monkey_wrench,selected_frozen_see_manifest,"Desert, distant climber, patterned clothing",reviewed_with_limitations
+outdoor_cirque_du_soleil_01,red_rock_cirque_du_soleil,selected_frozen_see_manifest,"Desert, crowded scene, partly occluded climber",reviewed_with_limitations
+outdoor_iron_cross_01,lincoln_woods_iron_cross,selected_frozen_see_manifest,"Forest, horizontal pose, similarly colored rock/clothing",reviewed_with_limitations
+indoor_blue_01,gym_session_unconfirmed,selected_frozen_see_manifest,"Indoor, different pose and dense colored holds",reviewed_with_limitations
+outdoor_whiskey_rail_01,moes_valley_whiskey_rail,selected_frozen_see_manifest,"Color close-up, hands and long hair",reviewed_with_limitations
+outdoor_mtb_whistler_02,whistler_mtb,selected_frozen_see_manifest,"Forest cycling, dust and equipment contact",reviewed_with_limitations
+ski_01,snow_session_unconfirmed,selected_frozen_see_manifest,Snow with dense evergreen background,reviewed_with_limitations
+ski_02,snow_session_unconfirmed,selected_frozen_see_manifest,"Open snow slope, foreground person and background people",reviewed_with_limitations
+ski_07,snow_session_unconfirmed,selected_frozen_see_manifest,Mountain view with small moving skier,reviewed_with_limitations

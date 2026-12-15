@@ -1,0 +1,42 @@
+{
+  "frozen_input_pairs_verified": 9,
+  "recomputed_image": "outdoor_cirque_du_soleil_01",
+  "target": 0.5,
+  "checks": [
+    {
+      "method": "global_l0",
+      "max_abs_array_difference": 0.0
+    },
+    {
+      "method": "weighted_l0_hard",
+      "max_abs_array_difference": 0.0
+    },
+    {
+      "method": "weighted_l0_soft",
+      "max_abs_array_difference": 0.0
+    },
+    {
+      "method": "composite_l0",
+      "max_abs_array_difference": 0.0
+    },
+    {
+      "method": "bilateral",
+      "max_abs_array_difference": 0.0
+    },
+    {
+      "method": "tvl1_per_channel",
+      "max_abs_array_difference": 0.0
+    }
+  ],
+  "full_rerun": true,
+  "unchanged_images_exact_array_reproduction": [
+    "outdoor_monkey_wrench_01",
+    "outdoor_iron_cross_01",
+    "indoor_blue_01",
+    "outdoor_whiskey_rail_01",
+    "outdoor_mtb_whistler_02",
+    "ski_01",
+    "ski_02",
+    "ski_07"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "identity": {
+    "config_sha256": "dc6741270094ca41345d89b5e7616fd2a9e15145bcdffe7fbb6c5e91817e7384",
+    "manifest_sha256": "89a91b5c4656169355f86f33b3b685e51f419e9ee49f059e6e1d54eae8b45835",
+    "split": "dev",
+    "code_sha256": {
+      "scripts/run_evaluation.py": "c59575e90ec65cb880975df181b205c50ceaf7b762d199453471c31073a555b5",
+      "src/subject_aware_l0/__init__.py": "cf37f5b433487814c7917bc2469a7ab3f42b2a45f2ea6b1e91132f730133f4a9",
+      "src/subject_aware_l0/_validation.py": "e8eb73283eb8dd9d0e4b2fd1353d41f295f65d3f7b12eda51efa59d767bbb813",
+      "src/subject_aware_l0/baselines.py": "c6b9673b09e5eea64a82355a16fa00cf89977922033c32df450d9a26bd8d20ea",
+      "src/subject_aware_l0/experiments.py": "08c591d476648b6da28238cb2933d568af887254748191fcff4261eddd31ad31",
+      "src/subject_aware_l0/l0.py": "9b20dc05e3c4bf70bcf9ddb31382be4b6680891dd7046de984124b4f3db03369",
+      "src/subject_aware_l0/masks.py": "9c664cd41a50f7ac592fbbfc918d92078cafc388ad9263551e21b713a77b0fe9",
+      "src/subject_aware_l0/metrics.py": "736be422e2a8a8a8a321c7952000d81d31980a913295d33838aff58e89a265ca",
+      "src/subject_aware_l0/weights.py": "8d6c1f893e1c7067bc6aa95084ea9a63a89ae95700e9925798242d9dc220f750"
+    }
+  },
+  "config": {
+    "protocol": "Fixed grids plus at most four log-space bracket refinements; background-only calibration with no selection by subject error or visual preference",
+    "calibration_steps": 4,
+    "calibration_goal_gap": 0.01,
+    "targets": [
+      0.5,
+      0.7
+    ],
+    "match_tolerance": 0.05,
+    "lambda_grid": [
+      0.0005,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "foreground_ratio": 0.05,
+    "soft_radius_px": 16,
+    "kappa": 2.0,
+    "beta_max": 100000.0,
+    "bilateral": {
+      "diameter": 31,
+      "sigma_space": 10,
+      "sigma_colors": [
+        0.03,
+        0.06,
+        0.12,
+        0.24,
+        0.48,
+        0.96
+      ]
+    },
+    "tvl1": {
+      "fidelities": [
+        0.15,
+        0.3,
+        0.5,
+        0.8,
+        1.2,
+        2.0,
+        3.0
+      ],
+      "iterations": 100
+    },
+    "metrics": {
+      "boundary_band_px": 8,
+      "background_exclusion_px": 32,
+      "border_band_px": 8,
+      "edge_threshold": 0.00392156862745098
+    },
+    "development_ablation": {
+      "lambda_background": 0.02,
+      "foreground_ratios": [
+        0.0,
+        0.05,
+        0.2
+      ],
+      "soft_radii_px": [
+        8,
+        16,
+        32
+      ]
+    },
+    "limitations": [
+      "Earlier climbing photographs were already explored; this is not a pristine unseen test set.",
+      "All ski photographs form one conservative scene group; exact sessions are unknown.",
+      "Grids, target strengths and 0.05/16 default protection are fixed before evaluation; ablation is descriptive, not a tuning claim.",
+      "A nearest grid result outside tolerance is explicitly unmatched, not a fair matched comparison.",
+      "Metrics are editing proxies measured with imperfect person masks, not ground-truth quality scores."
+    ]
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "opencv": "5.0.0"
+  },
+  "status": "completed",
+  "image_count": 4,
+  "grid_outputs": 284,
+  "selected_outputs": 48
+}

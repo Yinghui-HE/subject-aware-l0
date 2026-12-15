@@ -1,0 +1,66 @@
+{
+  "image_id": "outdoor_iron_cross_01",
+  "scene_id": "lincoln_woods_iron_cross",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/outdoor_iron_cross_01.png",
+  "source_sha256": "b840b53b3d471e6f6cbac1137fbba4d1ee86ed2fc5348b8c357b17ad89cbb2bb",
+  "processed_image_sha256": "991b87d66eff944b08ee040a0dc05a16eca14f6f5ebe3db204f4424ffb85e580",
+  "mask_sha256": "a547d540b229a3df31b1fd4df1be1918597fb5ac7d968de185c3add15f6bd40a",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "parent_sam_metadata": {
+    "model": "SAM ViT-B",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "device": "cpu",
+    "max_side": 640,
+    "resize": "OpenCV INTER_AREA",
+    "threads": 4,
+    "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+    "mask_review_status": "pending",
+    "purpose": "candidate_mask_preparation_not_final_evaluation",
+    "image_id": "outdoor_iron_cross_01",
+    "scene_id": "lincoln_woods_iron_cross",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/outdoor_iron_cross_01.png",
+    "source_sha256": "b840b53b3d471e6f6cbac1137fbba4d1ee86ed2fc5348b8c357b17ad89cbb2bb",
+    "processed_shape": [
+      640,
+      359,
+      3
+    ],
+    "processed_image_sha256": "991b87d66eff944b08ee040a0dc05a16eca14f6f5ebe3db204f4424ffb85e580",
+    "mask_sha256": "a547d540b229a3df31b1fd4df1be1918597fb5ac7d968de185c3add15f6bd40a",
+    "prompts": {
+      "box_xyxy": [
+        96.93,
+        198.4,
+        326.69,
+        371.2
+      ]
+    },
+    "prompt_source": "manual box/points from displayed photo; not ground truth",
+    "sam_score": 0.9005714654922485,
+    "mask_fraction": 0.02530466573816156,
+    "inference_seconds": 1.3572991667315364,
+    "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+    "renamed_from": {
+      "image_id": "new_IMG_1262",
+      "scene_id": "grey_wall_sideways",
+      "source_image": "data/photo_pool/prepared/new_IMG_1262.png"
+    },
+    "route_name": "Iron Cross",
+    "location": "Lincoln Woods, RI",
+    "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+    "current_candidate_manifest": "data/candidates.csv",
+    "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+  },
+  "parent_mask_sha256": "a547d540b229a3df31b1fd4df1be1918597fb5ac7d968de185c3add15f6bd40a",
+  "postprocessing": [],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Coarse overlay visually checked; fingers, shoes and contact boundaries still require fine review.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

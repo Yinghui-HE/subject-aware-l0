@@ -1,0 +1,25 @@
+{
+  "source_page": "https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/ImageSmoothing.htm",
+  "files": [
+    {
+      "path": "basketball/basketball.png",
+      "url": "https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/results/Smoothing/basketball/basketball.png",
+      "sha256": "578c2af2d16a188845985320bf42a24f1eb288c73d72d5a18eafd01fbed23c3f"
+    },
+    {
+      "path": "basketball/0.005_s.png",
+      "url": "https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/results/Smoothing/basketball/0.005_s.png",
+      "sha256": "efbc3968399d6e6e90a74b46f067740a67859ae4f06fc8adc67e6c8ca4377197"
+    },
+    {
+      "path": "basketball/0.015_s.png",
+      "url": "https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/results/Smoothing/basketball/0.015_s.png",
+      "sha256": "bedf046d276fa1aa00598131698e34287483056647fb56fbc8ce99001d1fe355"
+    },
+    {
+      "path": "basketball/0.02_s.png",
+      "url": "https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/results/Smoothing/basketball/0.02_s.png",
+      "sha256": "6dcba41e7fd188716767c4ef1f7ec6b7a80a72d0e5b969c99d6deded16e737dd"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "image_id": "ski_02",
+  "scene_id": "snow_session_unconfirmed",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/ski_02.png",
+  "source_sha256": "c88f304690ea11ffa3f137822383c6f2df080c26168f34efdf52c2560310cf7c",
+  "processed_image_sha256": "c6619f738d6ae8a9aa9090ac656d5af9e0ade01d86771c9ded2278bb066d2275",
+  "mask_sha256": "5594144429466dd77e8a907574a938913f23a9b63846440a288ff0795c8408d2",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "parent_sam_metadata": {
+    "model": "SAM ViT-B",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "device": "cpu",
+    "max_side": 640,
+    "resize": "OpenCV INTER_AREA",
+    "threads": 4,
+    "candidate_sha256": "f89160172dabf1f4a4a6f0a2b76f11df0404297a9ef81f7bea976f37e6f98bee",
+    "mask_review_status": "pending",
+    "purpose": "candidate_mask_preparation_not_final_evaluation",
+    "image_id": "ski_02",
+    "scene_id": "snow_session_unconfirmed",
+    "split": "candidate",
+    "source_image": "data/photo_pool/prepared/ski_02.png",
+    "source_sha256": "c88f304690ea11ffa3f137822383c6f2df080c26168f34efdf52c2560310cf7c",
+    "processed_shape": [
+      640,
+      360,
+      3
+    ],
+    "processed_image_sha256": "c6619f738d6ae8a9aa9090ac656d5af9e0ade01d86771c9ded2278bb066d2275",
+    "mask_sha256": "9c654649e01dcae96cd429f4f6087259eb32ab46ccf907c6a4276d372eb081ba",
+    "prompts": {
+      "box_xyxy": [
+        90.0,
+        339.20000000000005,
+        169.2,
+        531.1999999999999
+      ],
+      "points_xy": [
+        [
+          127.8,
+          364.79999999999995
+        ],
+        [
+          129.6,
+          409.6
+        ],
+        [
+          122.4,
+          480.0
+        ],
+        [
+          147.6,
+          492.8
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "prompt_source": "manual box/points from displayed photo; not ground truth",
+    "sam_score": 0.9505096673965454,
+    "mask_fraction": 0.03150173611111111,
+    "inference_seconds": 1.3384295422583818,
+    "notes": "Provisional person-only mask including worn gear; exclude bicycle, skis and poles; manual review required.",
+    "original_candidate_sha256": "150aea8475fd8afffb78f9dffbe43e21d069ca5263a10e1e13cbd6ed2e58aee0",
+    "naming_update": "User-confirmed identifiers and scene names applied after SAM inference; pixels and prompts unchanged."
+  },
+  "parent_mask_sha256": "9c654649e01dcae96cd429f4f6087259eb32ab46ccf907c6a4276d372eb081ba",
+  "postprocessing": [
+    {
+      "kind": "exclude_rectangles_xyxy",
+      "rectangles": [
+        [
+          85,
+          528,
+          133,
+          560
+        ],
+        [
+          133,
+          509,
+          170,
+          560
+        ]
+      ],
+      "reason": "Remove ski-tip pixels below visually inspected boots; boot contact uncertainty remains."
+    }
+  ],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Main skier recovered and background people excluded. Ski tips are included accidentally; boot/ski separation needs refinement. Additional point attempt leaked pole pixels and was rejected.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

@@ -1,0 +1,80 @@
+{
+  "image_id": "outdoor_monkey_wrench_01",
+  "scene_id": "red_rock_monkey_wrench",
+  "split": "dev",
+  "source_image": "data/photo_pool/prepared/outdoor_monkey_wrench_01.png",
+  "source_sha256": "430491f6a4a4f8981e0d3667ffa6c4c4aa0fc90d6899cda8381fc7c7d37089f6",
+  "processed_image_sha256": "1ec22ced78792c49eadea061bd892b6ffdd98afb7bf18da67a8bc41201cd35e9",
+  "mask_sha256": "1c41942e1764c33df2f9d4e45e8fc596443d3881d42096c61360c81e4f7d9e6a",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "parent_sam_metadata": {
+    "model": "SAM ViT-B",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "device": "cpu",
+    "max_side": 640,
+    "resize": "OpenCV INTER_AREA",
+    "threads": 4,
+    "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+    "mask_review_status": "pending",
+    "purpose": "candidate_mask_preparation_not_final_evaluation",
+    "image_id": "outdoor_monkey_wrench_01",
+    "scene_id": "red_rock_monkey_wrench",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/outdoor_monkey_wrench_01.png",
+    "source_sha256": "430491f6a4a4f8981e0d3667ffa6c4c4aa0fc90d6899cda8381fc7c7d37089f6",
+    "processed_shape": [
+      640,
+      359,
+      3
+    ],
+    "processed_image_sha256": "1ec22ced78792c49eadea061bd892b6ffdd98afb7bf18da67a8bc41201cd35e9",
+    "mask_sha256": "7634f7e5ec3a4bfc8bc88e11128afa0dc162d2363f3a61768684f86a154777b0",
+    "prompts": {
+      "box_xyxy": [
+        125.64999999999999,
+        288.0,
+        283.61,
+        473.6
+      ]
+    },
+    "prompt_source": "manual box/points from displayed photo; not ground truth",
+    "sam_score": 0.8849904537200928,
+    "mask_fraction": 0.02625348189415042,
+    "inference_seconds": 1.96322379168123,
+    "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+    "renamed_from": {
+      "image_id": "new_IMG_1690",
+      "scene_id": "sandstone_overhang",
+      "source_image": "data/photo_pool/prepared/new_IMG_1690.png"
+    },
+    "route_name": "Monkey Wrench",
+    "location": "Red Rock, NV",
+    "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+    "current_candidate_manifest": "data/candidates.csv",
+    "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+  },
+  "parent_mask_sha256": "7634f7e5ec3a4bfc8bc88e11128afa0dc162d2363f3a61768684f86a154777b0",
+  "postprocessing": [
+    {
+      "kind": "fill_enclosed_small_holes",
+      "max_area_px": 25,
+      "filled_areas": [
+        6,
+        18,
+        1,
+        1,
+        18,
+        2
+      ],
+      "reason": "Small interior holes on reviewed head/clothing; open limb gaps retained."
+    }
+  ],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Fine hat, braid and shoe contact pixels need closer checking.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

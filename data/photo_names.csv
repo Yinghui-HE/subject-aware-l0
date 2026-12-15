@@ -1,0 +1,45 @@
+photo_number,original_image_id,route_name,location,new_stem
+01,new_IMG_1690,Monkey Wrench,"Red Rock, NV",outdoor_monkey_wrench_01
+02,new_IMG_1807,Cirque du Soleil,"Red Rock, NV",outdoor_cirque_du_soleil_01
+03,new_95bb36530212744f2165acc3625975ed,Plumber's Crack,"Red Rock, NV",outdoor_plumbers_crack_01
+04,new_27a48d38dba1b39fab08bb5db4d8c79a,Plumber's Crack,"Red Rock, NV",outdoor_plumbers_crack_02
+05,new_IMG_1990,Plumber's Crack,"Red Rock, NV",outdoor_plumbers_crack_03
+06,new_03d465d3022bfb42d0c7a8bf7ab6ba2e,Plumber's Crack,"Red Rock, NV",outdoor_plumbers_crack_04
+07,new_Live_20261205143055656,Cirque du Soleil,"Red Rock, NV",outdoor_cirque_du_soleil_02
+08,new_Live_20261205142746715,Sweet Tooth,"Red Rock, NV",outdoor_sweet_tooth_01
+09,new_IMG_1262,Iron Cross,"Lincoln Woods, RI",outdoor_iron_cross_01
+10,crop_IMG_0926,Trance Space,"Hammond Pond, MA",outdoor_trance_space_01
+11,crop_IMG_0927,The Cooper Problem,"Pawtuckaway, NH",outdoor_the_cooper_problem_01
+12,crop_IMG_0929,The Cooper Problem,"Pawtuckaway, NH",outdoor_the_cooper_problem_02
+13,crop_IMG_0930,Indoor white,Unspecified indoor gym,indoor_white_01
+14,crop_IMG_0932,Throng,"Pawtuckaway, NH",outdoor_throng_01
+15,crop_IMG_0933,Throng,"Pawtuckaway, NH",outdoor_throng_02
+16,crop_IMG_0934,Up in Smoke,"Pawtuckaway, NH",outdoor_up_in_smoke_01
+17,crop_IMG_0935,Indoor pink,Unspecified indoor gym,indoor_pink_01
+18,crop_IMG_0936,Indoor pink,Unspecified indoor gym,indoor_pink_02
+19,crop_IMG_0937,Indoor blue,Unspecified indoor gym,indoor_blue_01
+20,crop_IMG_0938,Indoor orange pinch,Unspecified indoor gym,indoor_orange_pinch_01
+21,crop_IMG_0939,Indoor orange,Unspecified indoor gym,indoor_orange_01
+22,crop_IMG_0940,Indoor orange,Unspecified indoor gym,indoor_orange_02
+23,crop_IMG_0941,Indoor pink 2,Unspecified indoor gym,indoor_pink2_01
+24,archive_IMG_0745,Trance Space,"Hammond Pond, MA",outdoor_trance_space_02
+25,archive_IMG_0746,Trance Space,"Hammond Pond, MA",outdoor_trance_space_03
+26,upload_IMG_1972,Whiskey Rail,"Moe's Valley, UT",outdoor_whiskey_rail_01
+27,upload_IMG_1971,Whiskey Rail,"Moe's Valley, UT",outdoor_whiskey_rail_02
+29,upload_IMG_1967,Whiskey Rail,"Moe's Valley, UT",outdoor_whiskey_rail_03
+30,upload_20261213_IMG_3933,Smoke Bluff,Smoke Bluff,outdoor_smoke_bluff_01
+31,upload_20261213_IMG_8021,Smoke Bluff 2,Smoke Bluff,outdoor_smoke_bluff_02
+32,upload_20261213_IMG_1893,Under the Falls,Shannon Falls,outdoor_under_the_falls_01
+33,upload_20261213_IMG_1365,Zero Zero,Squamish,outdoor_zero_zero_01
+34,upload_20261213_IMG_8935,Words of Me,Squamish,outdoor_words_of_me_01
+35,upload_20261213_AEB7E143-E3C3-4BF8-A71D-6D61C595AF4E,Mountain biking,Whistler,outdoor_mtb_whistler_01
+36,upload_20261213_IMG_1982,Mountain biking,Whistler,outdoor_mtb_whistler_02
+37,upload_20261213_IMG_5462,Ski 01,Unspecified,ski_01
+38,upload_20261213_FullSizeRender(1),Ski 02,Unspecified,ski_02
+39,upload_20261213_FullSizeRender,Ski 03,Unspecified,ski_03
+40,upload_20261213_IMG_0983,Ski 04,Unspecified,ski_04
+41,upload_20261213_Live_20260412225704172,Ski 05,Unspecified,ski_05
+42,upload_20261213_IMG_7961,Stinger Left,Squamish,outdoor_stinger_left_01
+43,upload_20261213_IMG_8493,Bee Professor,Squamish,outdoor_bee_professor_01
+44,upload_20261213_IMG_5822,Ski 06,Unspecified,ski_06
+45,upload_20261213_IMG_5817,Ski 07,Unspecified,ski_07

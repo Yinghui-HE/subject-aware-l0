@@ -1,0 +1,66 @@
+{
+  "image_id": "indoor_blue_01",
+  "scene_id": "gym_session_unconfirmed",
+  "split": "dev",
+  "source_image": "data/photo_pool/prepared/indoor_blue_01.png",
+  "source_sha256": "f943ba1c9d52e5d89ac4f7cea7c94033b07d50099e45bc476af1c0a64f7c1a74",
+  "processed_image_sha256": "5932ef41f4009c3ae4236a8b89ab9b6ee556efc402bf1c1cbb1f4c0ca73a3142",
+  "mask_sha256": "73cfd78528db4bd2a04ef4978ff5ca2794d326faf614840e2ccbbf4e0eaca8be",
+  "processed_shape": [
+    640,
+    360,
+    3
+  ],
+  "parent_sam_metadata": {
+    "model": "SAM ViT-B",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "device": "cpu",
+    "max_side": 640,
+    "resize": "OpenCV INTER_AREA",
+    "threads": 4,
+    "candidate_sha256": "06ff02dd7b9caf31ae64d2983adbfe683b5f86f3fc1785da86ae2444028cceca",
+    "mask_review_status": "pending",
+    "purpose": "candidate_mask_preparation_not_final_evaluation",
+    "image_id": "indoor_blue_01",
+    "scene_id": "gym_session_unconfirmed",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/indoor_blue_01.png",
+    "source_sha256": "f943ba1c9d52e5d89ac4f7cea7c94033b07d50099e45bc476af1c0a64f7c1a74",
+    "processed_shape": [
+      640,
+      360,
+      3
+    ],
+    "processed_image_sha256": "5932ef41f4009c3ae4236a8b89ab9b6ee556efc402bf1c1cbb1f4c0ca73a3142",
+    "mask_sha256": "73cfd78528db4bd2a04ef4978ff5ca2794d326faf614840e2ccbbf4e0eaca8be",
+    "prompts": {
+      "box_xyxy": [
+        129.6,
+        70.4,
+        316.8,
+        294.40000000000003
+      ]
+    },
+    "prompt_source": "manual box/points from displayed photo; not ground truth",
+    "sam_score": 0.9501903057098389,
+    "mask_fraction": 0.03424479166666667,
+    "inference_seconds": 1.356354458257556,
+    "notes": "Candidate; active climber only. Scene grouping provisional; masks require visual review.",
+    "renamed_from": {
+      "image_id": "crop_IMG_0937",
+      "scene_id": "gym_session_unconfirmed",
+      "source_image": "data/photo_pool/prepared/crop_IMG_0937.png"
+    },
+    "route_name": "Indoor blue",
+    "location": "Unspecified indoor gym",
+    "candidate_manifest_at_inference": "outputs/masks_v1/candidates_at_inference.csv",
+    "current_candidate_manifest": "data/candidates.csv",
+    "current_candidate_sha256": "31c38fda5a2f7d250ebe04b3ac6448f5eec6af6584e6229f169cf2625f778557"
+  },
+  "parent_mask_sha256": "73cfd78528db4bd2a04ef4978ff5ca2794d326faf614840e2ccbbf4e0eaca8be",
+  "postprocessing": [],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Coarse overlay visually checked; fingers, shoes and contact boundaries still require fine review.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

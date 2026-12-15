@@ -1,0 +1,51 @@
+[
+  {
+    "source_id": "outdoor_trance_space_01_export_02",
+    "canonical_id": "outdoor_trance_space_01",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0926",
+    "legacy_canonical_id": "crop_IMG_0926"
+  },
+  {
+    "source_id": "outdoor_the_cooper_problem_01_export_02",
+    "canonical_id": "outdoor_the_cooper_problem_01",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0927",
+    "legacy_canonical_id": "crop_IMG_0927"
+  },
+  {
+    "source_id": "outdoor_the_cooper_problem_02_export_02",
+    "canonical_id": "outdoor_the_cooper_problem_02",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0928",
+    "legacy_canonical_id": "crop_IMG_0929"
+  },
+  {
+    "source_id": "indoor_white_01_export_02",
+    "canonical_id": "indoor_white_01",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0930",
+    "legacy_canonical_id": "crop_IMG_0930"
+  },
+  {
+    "source_id": "outdoor_throng_01_export_02",
+    "canonical_id": "outdoor_throng_01",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0932",
+    "legacy_canonical_id": "crop_IMG_0932"
+  },
+  {
+    "source_id": "outdoor_throng_02_export_02",
+    "canonical_id": "outdoor_throng_02",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0933",
+    "legacy_canonical_id": "crop_IMG_0933"
+  },
+  {
+    "source_id": "outdoor_up_in_smoke_01_export_02",
+    "canonical_id": "outdoor_up_in_smoke_01",
+    "reason": "Same photographed frame exported at another resolution; visually matched. Originals retained.",
+    "legacy_source_id": "archive_IMG_0934",
+    "legacy_canonical_id": "crop_IMG_0934"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "image_id": "ski_07",
+  "scene_id": "snow_session_unconfirmed",
+  "split": "eval",
+  "source_image": "data/photo_pool/prepared/ski_07.png",
+  "source_sha256": "aca3cfb3cd362aca13615cc5e60acb49262befab8875357ce0bf916741c1fcab",
+  "processed_image_sha256": "6affe09cf64657e334253d97ae1e618191304818ebea9d8bdf75abeec43d3669",
+  "mask_sha256": "16303b5e15ac5278f9511d4a09242e1189530228a229e58779da33ef293f0a27",
+  "processed_shape": [
+    640,
+    480,
+    3
+  ],
+  "parent_sam_metadata": {
+    "image_id": "ski_07",
+    "scene_id": "snow_session_unconfirmed",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/ski_07.png",
+    "source_sha256": "aca3cfb3cd362aca13615cc5e60acb49262befab8875357ce0bf916741c1fcab",
+    "processed_shape": [
+      640,
+      480,
+      3
+    ],
+    "processed_image_sha256": "6affe09cf64657e334253d97ae1e618191304818ebea9d8bdf75abeec43d3669",
+    "mask_sha256": "16303b5e15ac5278f9511d4a09242e1189530228a229e58779da33ef293f0a27",
+    "model": "SAM ViT-B",
+    "device": "cpu",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "numpy": "2.5.3",
+    "opencv": "5.0.0",
+    "segmentation_input": "original-resolution crop with 20% context around prompted box",
+    "roi_source_xyxy": [
+      451,
+      1458,
+      839,
+      1860
+    ],
+    "source_shape": [
+      2048,
+      1536,
+      3
+    ],
+    "prompts_in_crop_pixels": {
+      "box_xyxy": [
+        55.88000000000005,
+        57.52000000000021,
+        332.3600000000001,
+        344.24000000000024
+      ],
+      "points_xy": [
+        [
+          163.4000000000001,
+          118.96000000000004
+        ],
+        [
+          178.76,
+          200.88000000000034
+        ],
+        [
+          247.8800000000001,
+          262.32000000000016
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mask_mapping": "insert into source-size zero canvas; INTER_NEAREST to processed size",
+    "input_review_sha256": "313459adda1b23871572edbfbb3d5a146c6394c44ca7ddde261076b7dc5ce632",
+    "prompt_overrides": {},
+    "prompts": {
+      "box_xyxy": [
+        158.4,
+        473.6,
+        244.80000000000004,
+        563.2
+      ],
+      "points_xy": [
+        [
+          192.00000000000003,
+          492.8
+        ],
+        [
+          196.79999999999998,
+          518.4000000000001
+        ],
+        [
+          218.40000000000003,
+          537.6
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1
+      ]
+    },
+    "previous_metadata": "outputs/masks_sports/ski_07/metadata.json",
+    "previous_metadata_sha256": "4efa6e521fc9a8323e3a24879fe9a3e89cd8f2ccd984af678cc527499148a516",
+    "sam_score": 0.9715864658355713,
+    "mask_review_status": "pending",
+    "mask_fraction": 0.00609375
+  },
+  "parent_mask_sha256": "16303b5e15ac5278f9511d4a09242e1189530228a229e58779da33ef293f0a27",
+  "postprocessing": [],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Small skier recovered; fine limb/boot boundaries are limited by resolution. Pole/ski contacts need review.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

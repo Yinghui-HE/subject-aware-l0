@@ -1,0 +1,133 @@
+{
+  "image_id": "outdoor_mtb_whistler_02",
+  "scene_id": "whistler_mtb",
+  "split": "dev",
+  "source_image": "data/photo_pool/prepared/outdoor_mtb_whistler_02.png",
+  "source_sha256": "a4c1c8c8181015699eab8d5d8022a0c4ed7e2e430012794f3c2da4476c132b01",
+  "processed_image_sha256": "ef5066679e6dcf5857cec2ba1fbce46ccdd53333509b0e30c122b76a30f07aaa",
+  "mask_sha256": "f3282e64074f2f0efc89d4131819456a8f10789c3a9ef044c4d0be1bd26f34e8",
+  "processed_shape": [
+    640,
+    359,
+    3
+  ],
+  "parent_sam_metadata": {
+    "image_id": "outdoor_mtb_whistler_02",
+    "scene_id": "whistler_mtb",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/outdoor_mtb_whistler_02.png",
+    "source_sha256": "a4c1c8c8181015699eab8d5d8022a0c4ed7e2e430012794f3c2da4476c132b01",
+    "processed_shape": [
+      640,
+      359,
+      3
+    ],
+    "processed_image_sha256": "ef5066679e6dcf5857cec2ba1fbce46ccdd53333509b0e30c122b76a30f07aaa",
+    "mask_sha256": "f3282e64074f2f0efc89d4131819456a8f10789c3a9ef044c4d0be1bd26f34e8",
+    "model": "SAM ViT-B",
+    "device": "cpu",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "numpy": "2.5.3",
+    "opencv": "5.0.0",
+    "segmentation_input": "original-resolution crop with 20% context around prompted box",
+    "roi_source_xyxy": [
+      404,
+      678,
+      800,
+      1219
+    ],
+    "source_shape": [
+      1679,
+      941,
+      3
+    ],
+    "prompts_in_crop_pixels": {
+      "box_xyxy": [
+        57.089999999999975,
+        77.55000000000007,
+        339.39,
+        463.72000000000025
+      ],
+      "points_xy": [
+        [
+          122.96000000000004,
+          127.91999999999996
+        ],
+        [
+          151.18999999999994,
+          228.66000000000008
+        ],
+        [
+          179.42000000000007,
+          346.19000000000005
+        ],
+        [
+          254.69999999999993,
+          346.19000000000005
+        ],
+        [
+          339.39,
+          480.51
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "mask_mapping": "insert into source-size zero canvas; INTER_NEAREST to processed size",
+    "input_review_sha256": "313459adda1b23871572edbfbb3d5a146c6394c44ca7ddde261076b7dc5ce632",
+    "prompt_overrides": {},
+    "prompts": {
+      "box_xyxy": [
+        175.91,
+        288.0,
+        283.61,
+        435.2000000000001
+      ],
+      "points_xy": [
+        [
+          201.04000000000002,
+          307.2
+        ],
+        [
+          211.80999999999997,
+          345.6
+        ],
+        [
+          222.58000000000004,
+          390.40000000000003
+        ],
+        [
+          251.29999999999998,
+          390.40000000000003
+        ],
+        [
+          283.61,
+          441.59999999999997
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "previous_metadata": "outputs/masks_sports/outdoor_mtb_whistler_02/metadata.json",
+    "previous_metadata_sha256": "3294a15a112e1eea57036b50efc7a09cc5f8573344404d411ca66e737d509fb0",
+    "sam_score": 0.9593722820281982,
+    "mask_review_status": "pending",
+    "mask_fraction": 0.021809714484679665
+  },
+  "parent_mask_sha256": "f3282e64074f2f0efc89d4131819456a8f10789c3a9ef044c4d0be1bd26f34e8",
+  "postprocessing": [],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Rider body recovered; knee/shoe/bicycle contact and motion blur need fine review. Bicycle is outside person-mask target.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}

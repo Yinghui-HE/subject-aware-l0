@@ -1,0 +1,10 @@
+image_id,roi_metadata,decision,reason
+indoor_orange_pinch_01,outputs/masks_roi/indoor_orange_pinch_01/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.
+indoor_pink2_01,outputs/masks_roi/indoor_pink2_01/metadata.json,prefer_roi_pending_fine_review,Crop removes the large attached climbing volume; small detached background fragments remain and must be removed before formal use.
+outdoor_cirque_du_soleil_01,outputs/masks_roi/outdoor_cirque_du_soleil_01/metadata.json,prefer_roi_pending_fine_review,Crop separates left arm from torso and reduces attached rock near head; fingers/hair still require fine inspection.
+outdoor_cirque_du_soleil_02,outputs/masks_roi/outdoor_cirque_du_soleil_02/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.
+outdoor_monkey_wrench_01,outputs/masks_roi/outdoor_monkey_wrench_01/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.
+outdoor_plumbers_crack_01,outputs/masks_roi/outdoor_plumbers_crack_01/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.
+outdoor_plumbers_crack_02,outputs/masks_roi/outdoor_plumbers_crack_02/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.
+outdoor_plumbers_crack_03,outputs/masks_roi/outdoor_plumbers_crack_03/metadata.json,prefer_roi_pending_fine_review,Crop better covers visible lower leg; shoe contact and headlamp remain uncertain.
+outdoor_plumbers_crack_04,outputs/masks_roi/outdoor_plumbers_crack_04/metadata.json,retain_previous_pending_fine_review,No consistent visible improvement; retain previous mask. Dark crack 02/04 crops produce clear failures.

@@ -1,0 +1,10 @@
+image_id,chosen_parent,manual_edits,review_status,mask_sha256
+outdoor_monkey_wrench_01,previous_full_frame,"[{""kind"": ""fill_enclosed_small_holes"", ""max_area_px"": 25, ""filled_areas"": [6, 18, 1, 1, 18, 2], ""reason"": ""Small interior holes on reviewed head/clothing; open limb gaps retained.""}]",reviewed_with_limitations,1c41942e1764c33df2f9d4e45e8fc596443d3881d42096c61360c81e4f7d9e6a
+outdoor_cirque_du_soleil_01,previous_full_frame,[],reviewed_with_limitations,92ee135748ee562ef286890ef8f95b6c8c418a3810b71c56f1ab645da6e550ad
+outdoor_iron_cross_01,previous_full_frame,[],reviewed_with_limitations,a547d540b229a3df31b1fd4df1be1918597fb5ac7d968de185c3add15f6bd40a
+indoor_blue_01,previous_full_frame,[],reviewed_with_limitations,73cfd78528db4bd2a04ef4978ff5ca2794d326faf614840e2ccbbf4e0eaca8be
+outdoor_whiskey_rail_01,previous_full_frame,[],reviewed_with_limitations,7f01d971c908f757b94849ca8e0619887e48084f077e269db1095829a804236e
+outdoor_mtb_whistler_02,crop_refinement,[],reviewed_with_limitations,f3282e64074f2f0efc89d4131819456a8f10789c3a9ef044c4d0be1bd26f34e8
+ski_01,crop_refinement,[],reviewed_with_limitations,0a6dcf49d31345d8a1c05eddfc3d1b5e13f7041a09c47ae9e4995f2c46ff1c6c
+ski_02,previous_full_frame,"[{""kind"": ""exclude_rectangles_xyxy"", ""rectangles"": [[85, 528, 133, 560], [133, 509, 170, 560]], ""reason"": ""Remove ski-tip pixels below visually inspected boots; boot contact uncertainty remains.""}]",reviewed_with_limitations,5594144429466dd77e8a907574a938913f23a9b63846440a288ff0795c8408d2
+ski_07,crop_refinement,[],reviewed_with_limitations,16303b5e15ac5278f9511d4a09242e1189530228a229e58779da33ef293f0a27

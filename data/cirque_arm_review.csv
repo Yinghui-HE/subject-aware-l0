@@ -1,0 +1,2 @@
+image_id,scene_id,split,mask_path,image_path,prompt_metadata_path,review_status,review_notes,sam_score,mask_sha256
+outdoor_cirque_du_soleil_01,red_rock_cirque_du_soleil,unassigned,outputs/masks_roi/outdoor_cirque_du_soleil_01/mask.png,outputs/masks_roi/outdoor_cirque_du_soleil_01/image.png,outputs/masks_roi/outdoor_cirque_du_soleil_01/metadata.json,needs_refinement,Crop separates left arm from torso and reduces attached rock near head; fingers/hair still require fine inspection.,0.9721744656562805,b5f24ee3d324f1f0c69819b66392f97a8f871d273bfd5491ad91e8f390b74598

@@ -1,0 +1,90 @@
+{
+  "image_id": "outdoor_whiskey_rail_01",
+  "scene_id": "moes_valley_whiskey_rail",
+  "split": "dev",
+  "source_image": "data/photo_pool/prepared/outdoor_whiskey_rail_01.png",
+  "source_sha256": "47c5ede8a6bbd789871b96086101713d87b8006187792fdf15d383446e7cc3db",
+  "processed_image_sha256": "fa9a77c0b4de1c60c0f0b9352c0a282ebe80da146552c4ceedd51dcb0dc42587",
+  "mask_sha256": "7f01d971c908f757b94849ca8e0619887e48084f077e269db1095829a804236e",
+  "processed_shape": [
+    428,
+    640,
+    3
+  ],
+  "parent_sam_metadata": {
+    "model": "SAM ViT-B",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "torch": "2.14.1",
+    "device": "cpu",
+    "max_side": 640,
+    "resize": "OpenCV INTER_AREA",
+    "threads": 4,
+    "candidate_sha256": "fddfdb688f44e581514c78f1e1c970c5963dfaef63b66905decc478d204d8074",
+    "mask_review_status": "pending",
+    "purpose": "candidate_mask_preparation_not_final_evaluation",
+    "image_id": "outdoor_whiskey_rail_01",
+    "scene_id": "moes_valley_whiskey_rail",
+    "split": "unassigned",
+    "source_image": "data/photo_pool/prepared/outdoor_whiskey_rail_01.png",
+    "source_sha256": "47c5ede8a6bbd789871b96086101713d87b8006187792fdf15d383446e7cc3db",
+    "processed_shape": [
+      428,
+      640,
+      3
+    ],
+    "processed_image_sha256": "fa9a77c0b4de1c60c0f0b9352c0a282ebe80da146552c4ceedd51dcb0dc42587",
+    "mask_sha256": "7f01d971c908f757b94849ca8e0619887e48084f077e269db1095829a804236e",
+    "prompts": {
+      "box_xyxy": [
+        160.0,
+        29.960000000000004,
+        473.6,
+        376.64
+      ],
+      "points_xy": [
+        [
+          224.0,
+          308.15999999999997
+        ],
+        [
+          300.79999999999995,
+          192.6
+        ],
+        [
+          243.2,
+          141.24
+        ],
+        [
+          371.2,
+          269.64
+        ],
+        [
+          403.2,
+          299.59999999999997
+        ],
+        [
+          236.8,
+          359.52
+        ]
+      ],
+      "point_labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "prompt_source": "manual box/points from displayed photo; not ground truth",
+    "sam_score": 0.9498838186264038,
+    "mask_fraction": 0.13040668808411215,
+    "inference_seconds": 2.318370499648154,
+    "notes": "New upload; box is an initial visual prompt, not reviewed. Active climber only; SAM pending. Colour close-up. Foreground points added after overlay review to recover hair/clothing; not ground truth. Further visible limb/hair prompts; negative pad points on Whiskey 01."
+  },
+  "parent_mask_sha256": "7f01d971c908f757b94849ca8e0619887e48084f077e269db1095829a804236e",
+  "postprocessing": [],
+  "review_status": "reviewed_with_limitations",
+  "review_notes": "Foreground prompts recover hair and clothing; small pad-adjacent fragments and hair ends need fine review.",
+  "mask_scope": "Main person and worn gear only. Thin hair, gloves, footwear/contact boundaries remain uncertain; not ground truth."
+}
