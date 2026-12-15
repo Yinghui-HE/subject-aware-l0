@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Sports photographs combine textured backgrounds with athletes whose small details should remain visible. We implement the $L_0$ gradient-minimization solver of Xu et al. and study a spatially weighted adaptation guided by fixed person masks. The solver agrees with independent dense solves and exactly reproduces three author-published 8-bit outputs. Nine climbing, skiing, and mountain-biking photographs are compared using six methods and background-only strength calibration. At the 50\% background-gradient-reduction target, scene-balanced person RGB MAE is 0.0333 for global $L_0$, 0.0141 for hard protection, and 0.0097 for soft protection on five evaluation images in three scene groups. Compositing has zero person error by construction. These results support reduced person alteration relative to global smoothing, but do not establish perceptual superiority over compositing. Mask errors, restricted calibration ranges, and prior exploration of climbing images limit the conclusions.
+Sports photographs contain both distracting background texture and meaningful detail on athletes. We reproduce the two-dimensional $L_0$ gradient-minimization solver of Xu et al. and adapt its gradient count using fixed person masks. Independent dense solves validate the FFT implementation, and three author-published 8-bit results are reproduced exactly. An exploratory study of 20 climbing, skiing, and mountain-biking images compares six methods at matched distant-background simplification. At the 50\% target, scene-balanced person-gradient reduction is 32.5\% for global $L_0$, 12.4\% for hard weighting, 13.2\% for soft weighting, and zero for compositing. Soft weighting also removes less texture immediately outside the person: 44.1\%, versus 54.4\% for hard weighting. Foreground-penalty sweeps and synthetic mask perturbations expose controllable stylization and a cost in retained exterior texture. The evidence supports an editing tradeoff, not a universal visual ranking. Approximate masks, correlated photographs, proxy metrics, and exploratory parameter choices limit generalization.
 \end{abstract}
 
 \section{Introduction}
@@ -26,7 +26,7 @@ Sports image simplification involves a selective editing objective. A climbing p
 
 Xu et al.\ \cite{xu2011} address image simplification by penalizing the number of locations with nonzero gradients. The method can remove low-amplitude variation while retaining prominent discontinuities. This project first implements its core optimization from scratch using NumPy and then adapts its gradient penalty to a fixed subject-protection map.
 
-The research question is: \emph{at comparable background simplification, what tradeoffs do hard protection, soft protection, and post-processing compositing introduce in person detail and boundary appearance?} The investigation concerns a practical application and controlled comparison; it treats spatial weighting as an application-specific adaptation of the original solver. Hard versus soft protection, compositing artifacts, thin structures, and mask failures provide specific aspects to evaluate. The analysis separates numerical fidelity, person preservation, and visual quality.
+The research question is: \emph{at comparable background simplification, how independently can person detail be simplified, and what costs do protection halos and mask errors introduce?} The investigation concerns a practical application and controlled comparison; it treats spatial weighting as an application-specific adaptation of the original solver. Hard versus soft protection, compositing artifacts, thin structures, and mask failures provide specific aspects to evaluate. The analysis separates numerical fidelity, person preservation, and visual quality.
 
 \section{Background and Related Work}
 \subsection{Context of the original method}
@@ -37,7 +37,7 @@ Optimization-based alternatives offer a different way to control detail. Farbman
 The contribution of the original work is both an image-simplification objective and an efficient alternating solver for its discrete gradient-count term. The solver does not establish a global optimum for the original nonconvex problem. Preserving a prominent intensity change also does not guarantee preservation of every object of interest.
 
 \subsection{Subject guidance in this project}
-Pretrained Segment Anything (SAM ViT-B)\ \cite{kirillov2023} supplies prompted masks without retraining. The target is the main person and worn gear, excluding bystanders, bicycles, skis, and poles. Masks were inspected at the working resolution and with original-resolution subject crops. Three crop refinements were retained. Bounded interior holes were filled in one climbing mask, an extended arm was added to another using a manually traced polygon, and ski-tip pixels were removed below the boots in one image. All edits and prompts are recorded. The resulting masks are fixed editing inputs, not ground-truth annotations, and thin boundaries remain uncertain.
+Pretrained Segment Anything (SAM ViT-B)\ \cite{kirillov2023} supplies prompted person masks without retraining. The target is the main athlete and worn gear, excluding bystanders, bicycles, skis, and poles. Masks were visually inspected; prompts, crop refinements, and manual corrections are recorded with the inputs. Corrections include bounded-hole filling, an extended-arm polygon, and removing ski-tip pixels. These are fixed editing inputs rather than ground-truth annotations. Fine fingers, hair, shoes, and occluded boundaries remain uncertain, particularly for small subjects.
 
 \section{Methods}
 \subsection{Original $L_0$ objective}
@@ -101,7 +101,7 @@ where $d(p,M)$ is the Euclidean distance to the nearest subject-pixel center at 
 \end{equation}
 Replacing $\lambda C(S)$ by the weighted count gives a spatial threshold $\lambda_p/\beta$ in Eq.~\ref{eq:threshold}. The quadratic FFT update is unchanged because the weights multiply the auxiliary count, not the quadratic coupling. The default initial beta is twice the maximum local penalty; an explicit shared initial beta can hold the continuation schedule fixed across comparisons.
 
-Here, ``soft'' refers only to the exterior transition: both maps have $P_p=1$ and $\lambda_p=\lambda_{\mathrm{fg}}$ throughout the subject. For example, at the pilot setting, $\lambda_{\mathrm{fg}}=0.001$, $\lambda_{\mathrm{bg}}=0.02$, and $r=16$ pixels. Hard protection jumps immediately to the background penalty; soft protection increases toward it across the exterior band. Any smoothing inside the subject arises from the nonzero foreground penalty and the coupled optimization, not from the exterior taper. The halo reduces the abrupt parameter change but may preserve unwanted background texture; its benefit is an experimental question. A pixel's weight applies to its outgoing forward differences, so the exact mask interface also depends on which endpoint anchors each difference. Neither hard nor soft protection constrains subject pixels to remain identical to $I$: the image update is spatially coupled, even when a local penalty is zero.
+Here, ``soft'' refers only to the exterior transition: both maps have $P_p=1$ and $\lambda_p=\lambda_{\mathrm{fg}}$ throughout the subject. For example, at the main setting, $\lambda_{\mathrm{fg}}=0.004$, $\lambda_{\mathrm{bg}}=0.02$, and $r=16$ pixels. Hard protection jumps immediately to the background penalty; soft protection increases toward it across the exterior band. Any smoothing inside the subject arises from the nonzero foreground penalty and the coupled optimization, not from the exterior taper. The halo reduces the abrupt parameter change but may preserve unwanted background texture; its benefit is an experimental question. A pixel's weight applies to its outgoing forward differences, so the exact mask interface also depends on which endpoint anchors each difference. Neither hard nor soft protection constrains subject pixels to remain identical to $I$: the image update is spatially coupled, even when a local penalty is zero.
 
 \subsection{Baselines and implementation}
 The six core comparisons are global $L_0$, hard-weighted $L_0$, soft-weighted $L_0$, composited $L_0$, bilateral filtering, and per-channel TV-L1. Composited bilateral and TV-L1 are available as optional controls for shared mask access. For any globally smoothed image $B$, the common compositing rule is
@@ -115,11 +115,32 @@ Bilateral filtering uses OpenCV on float32 RGB, with color sigma in normalized i
 
 \section{Evaluation Protocol}
 \subsection{Data and comparison design}
-From 44 eligible candidate frames, we select nine photographs by scene, lighting, subject scale, occlusion, and color content: five climbing, three skiing, and one mountain-biking image. Four development images cover desert climbing, indoor climbing, a climbing close-up, and cycling. Five evaluation images cover crowded desert climbing, forest climbing, and skiing. All three ski images form one conservative group because exact capture sessions are unspecified. There are four development and three evaluation groups. Earlier climbing images were already inspected in exploratory comparisons; the evaluation split is therefore not an independent held-out test set.
+We select 20 photographs from 44 eligible candidate frames, covering 16 conservative scene groups (Table~\ref{tab:data}). The sample includes small and large athletes, daytime and headlamp illumination, color and monochrome images, indoor holds, foliage, textured rock, snow, and occlusions. All three ski frames share one conservative group because exact capture sessions are unspecified. Repeated Whiskey Rail and indoor frames are grouped rather than treated as independent scenes. The study is deliberately selected and climbing-heavy. Earlier exploration informed the expanded protocol; these are not unseen test images.
 
-Inputs are RGB PNGs, resized with area interpolation to maximum side 640. All methods use identical inputs and aligned masks. The formal default is $\lambda_{\rm fg}=0.05\lambda_{\rm bg}$ and $r=16$ pixels, retained from the pilot rather than selected by evaluation quality. Development ablations use ratios $\{0,0.05,0.2\}$ and radii $\{0,8,16,32\}$ at $\lambda_{\rm bg}=0.02$; radius zero denotes hard protection.
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrl}
+\toprule
+Category & Images & Groups & Conditions\\
+\midrule
+Outdoor climbing & 14 & 13 & Rock, forest, night\\
+Indoor climbing & 2 & 1 & Holds, close boundaries\\
+Skiing & 3 & 1 & Snow, trees, small athlete\\
+Mountain biking & 1 & 1 & Equipment, clutter\\
+\midrule
+Total & 20 & 16 & Color and monochrome\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory data composition. Grouping reduces repeated-scene dominance but does not balance sports or establish independence. All 20 inputs and their fixed masks are supplied.}
+\label{tab:data}
+\end{table}
 
-The initial $L_0$ grid is $\{0.0005,0.002,0.005,0.01,0.02,0.05\}$. Bilateral color sigmas are $\{0.03,0.06,0.12,0.24,0.48,0.96\}$ with diameter 31 and spatial sigma 10. TV-L1 fidelities are $\{0.15,0.3,0.5,0.8,1.2,2,3\}$ with 100 iterations. Parameters are not comparable across methods. Instead, the targets are 50\% and 70\% background-gradient reduction. After the coarse development grid revealed missed targets, the protocol was fixed to allow up to four geometric-midpoint refinements within a bracketing parameter interval. This calibration uses only the background metric on each image, never person error or visual preference. $L_0$ variants are rerun at the refined global strengths. A nearest result more than five percentage points from its target is marked unmatched; no out-of-range extrapolation is used.
+Inputs are RGB PNGs with maximum side 640, resized using area interpolation. All methods share identical inputs and aligned masks. The main foreground/background penalty ratio is $\rho=\lambda_{\rm fg}/\lambda_{\rm bg}=0.2$, with exterior soft radius $r=16$ pixels. This allows visible person simplification while retaining a lower foreground penalty. It is an exploratory operating point, not a validated optimum.
+
+The $L_0$ grid is $\{0.0005,\allowbreak0.002,\allowbreak0.005,\allowbreak0.01,\allowbreak0.02,\allowbreak0.05,\allowbreak0.1,\allowbreak0.2\}$. Bilateral color sigmas are $\{0.03,0.06,0.12,0.24,0.48,0.96\}$ with diameter 31 and spatial sigma 10. TV-L1 fidelities are $\{0.08,\allowbreak0.15,\allowbreak0.3,\allowbreak0.5,\allowbreak0.8,\allowbreak1.2,\allowbreak2,\allowbreak3\}$ with 100 iterations. Filter parameters are not numerically comparable. Instead, calibration targets 50\% and 70\% distant-background gradient reduction, with up to four geometric-midpoint refinements within a bracketing parameter interval. This uses background measurements only, never person error or visual preference. Weighted and composited $L_0$ are evaluated at the calibrated global strengths, and each variant must independently meet the tolerance. A nearest result over five percentage points from its target is unmatched; no extrapolation is used.
+
+The core run contains 1,453 parameter outputs and 240 image--method--target selections. Additional diagnostics use four scenes: Whiskey Rail, indoor blue, Ski 01, and Throng. At fixed $\lambda_{\rm bg}=0.02$, hard/soft foreground ratios $\{0.05,0.2,0.4\}$ produce 24 outputs, alongside eight global/composite controls. Eroded and dilated masks add 24 outputs. These 56 diagnostic outputs supplement the main study; ratio 0.4 is not an all-image default.
 
 \subsection{Measurements and interpretation}
 Subject deviation is measured by RGB MAE and RMSE inside the fixed mask, with separate interior and boundary-band measurements. Background detail is the mean RGB difference across neighboring background pixels:
@@ -129,7 +150,11 @@ Subject deviation is measured by RGB MAE and RMSE inside the fixed mask, with se
 \end{equation}
 where both endpoints must lie outside a shared subject-exclusion region. The exclusion distance must cover the widest halo being compared. Horizontal and vertical edges are included without periodic wrap-around. Background reduction is $1-G_B(S)/G_B(I)$ when the denominator is nonzero; empty regions and undefined ratios are recorded explicitly.
 
-These are complementary proxies, not ground-truth editing quality. Compositing attains zero subject deviation by construction, and a constant background can maximize detail reduction while destroying useful scene structure. Enlarged views of hands, feet, equipment, contact points, mask failures, and image borders are therefore necessary. Within each target, all six methods are averaged on the same eligible images. Images are first averaged within scene, then scenes receive equal weight. This avoids giving the three skiing frames three independent scene votes. Boundary MAE uses an eight-pixel band; background measurements exclude a 32-pixel subject neighborhood. Lower boundary error alone does not prove fewer halos.
+The distant-background region excludes a 32-pixel subject neighborhood. Person-gradient reduction uses the same edge statistic with both endpoints inside the mask; it measures simplification, whereas RGB MAE measures change from the original. Near-background reduction uses exterior pixels within 16 pixels of the subject. Boundary MAE uses a symmetric eight-pixel band, and image-border metrics exclude periodic wrap-around edges. Metrics use full-precision arrays; displayed PNGs are clipped to $[0,1]$ and quantized to 8 bits.
+
+These are complementary proxies, not editing-quality scores. Compositing has zero person MAE and zero person-gradient reduction by construction. A constant background can maximize gradient reduction while destroying useful structure. Lower boundary error does not establish fewer visible halos. We therefore combine quantitative measurements with identical, unsharpened detail crops and explicit failure cases.
+
+For each target, all six methods are summarized on the same images for which every method matches. Images are averaged within scene, then scenes receive equal weight. This prevents repeated frames from contributing multiple scene votes. Different targets can have different support; their aggregates are not a paired strength sweep over an identical dataset.
 
 \section{Results and Discussion}
 \subsection{Numerical correctness}
@@ -146,72 +171,116 @@ We reproduce the basketball image from Fig.~7 of Xu et al.~\cite{xu2011}, using 
 \end{figure}
 
 \subsection{Matched-strength comparisons}
-The calibrated development run has 47 of 48 image--method--target selections within tolerance; TV-L1 fails to reach the 70\% target on the indoor image. Evaluation has 54 of 60 selections within tolerance. All five evaluation images qualify for common-support comparison at 50\%. At 70\%, TV-L1 on Cirque du Soleil and five methods on the open-slope ski image are unmatched; the six-method table therefore uses three images in two groups at that target. In particular, the strongest tested $L_0$ on the open slope reaches only 46.5\% reduction. This case is excluded from the 70\% common-support summary because it lies outside the calibrated range.
+Of 240 target selections, 237 meet tolerance. All 20 images (16 groups) qualify at 50\%; 17 images (15 groups) qualify at 70\%. At the stronger target, TV-L1 misses on Cirque du Soleil and indoor white, and bilateral misses on Ski 02. These cases remain in the released records but are excluded from the common-support aggregate. All $L_0$ variants match both targets on every image within the expanded range. Failure within this range does not prove a method cannot reach a target under other settings.
 
 \begin{table}[t]
 \centering
-\begin{tabular}{lrr}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
 \toprule
-Method & MAE at 50\% & MAE at 70\%\\
+Method & Person MAE & Person $\downarrow$ & Near BG $\downarrow$\\
 \midrule
-Global $L_0$ & 0.0333 & 0.0583\\
-Hard $L_0$ & 0.0141 & 0.0269\\
-Soft $L_0$ & 0.0097 & 0.0198\\
-Composite $L_0$ & 0.0000 & 0.0000\\
-Bilateral & 0.0383 & 0.0651\\
-TV-L1 & 0.0174 & 0.0372\\
+Global $L_0$ & .0299 & 32.5\% & 53.8\%\\
+Hard $L_0$ & .0166 & 12.4\% & 54.4\%\\
+Soft $L_0$ & .0138 & 13.2\% & 44.1\%\\
+Composite $L_0$ & .0000 & 0.0\% & 28.2\%\\
+Bilateral & .0312 & 31.4\% & 48.7\%\\
+TV-L1 & .0157 & 32.9\% & 43.5\%\\
 \bottomrule
 \end{tabular}
-\caption{Person RGB MAE on common matched images, averaged equally by scene. The 50\% column uses five images/three scenes; 70\% uses three images/two scenes. The columns therefore have different support. Composite error is zero by construction, not evidence of best perceptual quality.}
+\caption{50\% target: 20 images/16 equally weighted groups. $\downarrow$ denotes gradient reduction, not improvement. Person and exterior-band measures answer different questions. Achieved distant-background reduction is 49.8--50.0\% across methods.}
 \label{tab:matched}
 \end{table}
 
-At 50\%, actual scene-balanced reductions are 49.1\% for the $L_0$ variants, 50.2\% for bilateral, and 49.9\% for TV-L1. Table~\ref{tab:matched} and Fig.~\ref{fig:tradeoff} quantify the expected reduction in person alteration when the foreground gradient penalty is lowered. Soft protection changes person pixels less than hard protection in these aggregate results. However, compositing remains the strongest identity-preserving control: it exactly copies the person and has lower boundary-band MAE (0.0048) than soft $L_0$ (0.0157) at 50\%. These metrics do not establish that integrated optimization improves upon simple compositing.
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & Actual BG $\downarrow$ & Person MAE & Person $\downarrow$\\
+\midrule
+Global $L_0$ & 70.1\% & .0501 & 48.4\%\\
+Hard $L_0$ & 70.1\% & .0291 & 20.6\%\\
+Soft $L_0$ & 70.1\% & .0260 & 22.3\%\\
+Composite $L_0$ & 70.1\% & .0000 & 0.0\%\\
+Bilateral & 70.0\% & .0521 & 48.9\%\\
+TV-L1 & 69.6\% & .0455 & 56.1\%\\
+\bottomrule
+\end{tabular}
+\caption{70\% target: 17 images/15 groups, shared by all six methods. Different support from Table~\ref{tab:matched} prevents treating the two tables as a paired dataset-level strength comparison.}
+\label{tab:strong}
+\end{table}
+
+At the 50\% target, hard and soft weighting reduce person alteration relative to global filtering (Table~\ref{tab:matched}). This is expected from their lower foreground penalties and is not, by itself, evidence of a superior algorithm. More informatively, their person-gradient reductions are nonzero: they provide partial stylization between global smoothing and identity-preserving compositing. Soft weighting has slightly higher person-gradient reduction than hard weighting despite lower RGB MAE. Thus change in pixel values and removal of local variation are distinct; neither alone ranks quality.
+
+At 70\%, the same qualitative tradeoff persists (Table~\ref{tab:strong}). TV-L1 removes more person gradients than global $L_0$ while producing lower MAE. Matching one background statistic therefore does not equate subject behavior, large-scale structure, contrast, or visual texture. Bilateral and TV-L1 should be judged as different simplification mechanisms, not penalized merely for failing to mimic an $L_0$ appearance.
+
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/strength_tradeoff.pdf}
-\caption{Measured background simplification and person deviation at two calibration targets, with equal scene weighting and shared image support across methods. The lower-error composite result follows its construction. Target-specific sample counts are shown because matching failures reduce the 70\% comparison.}
-\label{fig:tradeoff}
+\includegraphics[width=\textwidth]{figures/six_methods.png}
+\caption{Full-image context for all six methods at the matched 70\% target: Whiskey Rail (top) and Ski 01 (bottom). The background statistic is matched, but the resulting rock, foliage, and person textures differ. Enlarged action-related details appear in Figs.~\ref{fig:climbing-detail}--\ref{fig:sport-detail}.}
+\label{fig:full}
 \end{figure*}
 
-\subsection{Visual comparison and protection sensitivity}
-Figure~\ref{fig:visual} uses two matched cases: Whiskey Rail from development and Ski 01 from evaluation. At the stronger target, global $L_0$ simplifies the climber's face, hands, and clothing as well as the rock. Hard and soft protection retain more of those details; the composite preserves their original appearance. In the ski crop, clothing and face details similarly separate the masked methods from global filtering. Bilateral averaging and per-channel TV-L1 produce visibly different textures even at similar background-gradient reduction. Thus one matched scalar does not make the outputs perceptually equivalent, and a globally simplified appearance can still be desirable.
+\subsection{Action-related detail and exterior texture}
+Figure~\ref{fig:full} provides full-image context for all six methods. Figures~\ref{fig:climbing-detail} and~\ref{fig:sport-detail} show selected hand, arm, hat, face, and jacket details at the stronger target. Whiskey Rail exposes finger and taped-hand boundaries against rock; Throng exposes sleeves and hands at a contact point; Stinger Left includes a small athlete against textured granite. Indoor holds and the ski glove/jacket provide different material and contrast conditions. Each row uses the same crop and matching target for all methods. These are illustrative examples selected after inspection, not unbiased estimates of aesthetic quality.
+
+Global $L_0$ simplifies texture on both the person and rock. Hard and soft weighting preserve more person detail while still altering the foreground; composite copies it exactly. The hard--soft difference is most directly related to the exterior transition, rather than a different person-interior penalty. Fine fingers, contact shadows, and rock immediately beside sleeves show why a low person MAE alone is inadequate: retaining nearby texture can preserve context or leave distracting detail. Several crops remain visually similar between soft and composite, so the figures do not support a universal preference for integrated optimization.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/visual_comparison.png}
-\caption{Person crops from Whiskey Rail (development, top) and Ski 01 (evaluation, bottom), at the 70\% target. Left to right: original, global $L_0$, hard $L_0$, soft $L_0$, composite $L_0$, bilateral, and TV-L1. Every method in each row satisfies the matching tolerance. Crops are identical across methods within each row. Full images and all nine comparisons are retained in the review gallery.}
-\label{fig:visual}
+\includegraphics[width=\textwidth]{figures/climbing_details.png}
+\caption{Matched 70\% target: Whiskey Rail (taped fingers), Throng (hands/sleeves), and Stinger Left (hands/hat/sleeve). Columns: original, global $L_0$, hard $L_0$, soft $L_0$, composite $L_0$. The foreground ratio is 0.2 and soft radius is 16 pixels. All displayed methods meet tolerance. Insets use identical coordinates and nearest-neighbor enlargement without sharpening.}
+\label{fig:climbing-detail}
 \end{figure*}
-
-Figure~\ref{fig:boundary} isolates boundary behavior in two development images at the 70\% target. Near the cyclist's legs and frame, hard protection suppresses more exterior texture, whereas soft protection retains detail in the transition band. A similar difference appears below the climbing shoe and beside the hold. Composite and soft outputs are often visually similar; the former preserves original subject texture exactly, while the latter still simplifies some person detail. These examples illustrate a tradeoff in local texture continuity, not a consistent visual ranking.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/boundary_comparison.png}
-\caption{Boundary detail in mountain biking (top) and indoor climbing (bottom). The three displayed methods meet the 70\% background-reduction target. Identical $100\times100$ crops are displayed without sharpening. These development crops were selected to expose visible hard--soft differences; they are illustrative rather than representative estimates of visual quality. The green overlay shows the fixed person mask.}
-\label{fig:boundary}
+\includegraphics[width=\textwidth]{figures/sport_details.png}
+\caption{Matched 70\% target: indoor arms/holds and Ski 01 face/glove/jacket, with the same columns and settings as Fig.~\ref{fig:climbing-detail}. A crop's apparent sharpness depends on local contrast and subject scale; visual similarity is a result rather than a failure of the comparison.}
+\label{fig:sport-detail}
 \end{figure*}
 
-The four development images provide 48 protection-ablation outputs. At foreground/background ratio 0.05, increasing the halo from zero to 16 pixels reduces mean person MAE from 0.0167 to 0.0123; at 32 pixels it is 0.0101 (Fig.~\ref{fig:ablation}). A lower foreground penalty also reduces person deviation. This predictable tendency is not an optimization criterion by itself: a wider halo preserves more surrounding background, and zero deviation can be obtained by copying the subject. The default 0.05/16 setting is retained, without claiming it is optimal.
+The near-background metric quantifies this transition cost. At 50\%, hard $L_0$ removes 54.4\% of gradients in the 16-pixel exterior band, soft $L_0$ removes 44.1\%, and composite removes 28.2\%, while distant-background reductions remain approximately 50\% (Fig.~\ref{fig:analysis}b). At 70\%, these exterior reductions are 68.5\%, 58.4\%, and 34.2\%. A soft halo therefore retains about ten percentage points more exterior variation than hard weighting under both reported aggregates. This is evidence of spatially localized protection, not proof of reduced perceptual halos. Contact-region texture can be useful, whereas isolated retained texture can look inconsistent with the smoother surroundings.
 
-\begin{figure}[t]
+\subsection{Foreground control and mask sensitivity}
+At fixed background penalty, changing the foreground ratio directly controls person simplification (Fig.~\ref{fig:analysis}c). For Whiskey Rail under soft weighting, person-gradient reduction rises from 16.0\% to 30.9\% to 41.7\% as $\rho$ increases from 0.05 to 0.2 to 0.4. Distant-background reduction stays approximately 77.4\%. This separates the two editing controls on this example. Other curves differ, so a ratio does not specify a universal amount of perceptual simplification. Stronger foreground penalties may suit illustration but remove meaningful finger or face detail. The main study uses 0.2; the four-image sweep provides sensitivity evidence rather than selecting an optimum.
+
+To probe mask dependence, we erode or dilate each of four masks using a $7\times7$ elliptical structuring element (approximately three-pixel radius). For every method, change is measured relative to its own unperturbed output, in a boundary band defined by the unchanged original evaluation mask. Under erosion, mean boundary RGB change is 0.0100 for hard, 0.0054 for soft, and 0.0052 for composite; under dilation it is 0.0090, 0.0039, and 0.0029. The transition makes these examples less sensitive to small mask shifts than a hard penalty boundary (Fig.~\ref{fig:analysis}d). Composite is at least as stable under this diagnostic. This synthetic probe does not model all missing limbs, disconnected regions, or false positives, and a three-pixel shift can remove a large fraction of a distant person.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/protection_ablation.pdf}
-\caption{Development sensitivity at fixed $\lambda_{\rm bg}=0.02$, averaged over four images in four scenes. Radius zero is hard protection. Curves measure person alteration, not perceptual quality or equipment preservation.}
-\label{fig:ablation}
-\end{figure}
+\includegraphics[width=.98\textwidth]{figures/expanded_analysis.pdf}
+\caption{Four complementary diagnostics. (a) Person stylization at matched targets, using target-specific common support. (b) Exterior-band and distant-background reduction at 50\%. (c) Foreground control at fixed $\lambda_{\rm bg}=0.02$, with a 16-pixel soft halo. (d) Change from each method's own baseline after synthetic mask erosion/dilation, using fixed evaluation regions. (a,b) use equal scene weighting; (c,d) use four illustrative scenes. None is an aesthetic score.}
+\label{fig:analysis}
+\end{figure*}
 
-\subsection{Limitations}
-Mask quality is a central limitation: hair strands, shirt interiors, fingers, boots, and contact points retain uncertainty. Missed person pixels can be strongly smoothed, while false positives preserve unwanted background. Small manual corrections are part of the supplied editing inputs; this is not a fully automatic system or a segmentation-accuracy benchmark. Equipment lies outside the person-mask definition, so person metrics do not establish ski, pole, or bicycle preservation. All mask-dependent methods share the same potential errors.
+\subsection{Critical review and failure cases}
+\paragraph{Mask quality and measurement coupling.}
+The mask both controls editing and defines person evaluation. Missed long hair in Whiskey Rail 03 is a concrete failure: smoothing it as background can alter the subject while escaping the person-error summary. Hair strands, fingers, and shoes also remain uncertain in other images. Bystanders and sporting equipment are outside the target definition; low person error does not establish preservation of bicycles, poles, or skis. Independent evaluation annotations would be needed to measure such failures reliably. The current pipeline includes prompted masks and manual corrections and is not fully automatic.
 
-The sample is small and partly previously explored. Ski frames are correlated; grouping reduces but does not eliminate dataset bias. Strong-target failures expose limitations of the chosen parameter range, not proofs that a method can never reach that strength. The masks also define the measurement regions, so no independent ground truth validates semantic boundaries. Boundary MAE and gradient reduction cannot by themselves detect all halos or assess aesthetics. Periodic $L_0$ boundaries differ from reflected bilateral boundaries, and TV-L1 uses 8-bit, per-channel processing. No user study, learned aesthetic metric, or statistical generalization claim is made.
+\paragraph{What the metrics reward.}
+Person MAE favors copying the original, so composite is an essential control. Person-gradient reduction instead measures stylization and can reward loss of useful detail. Near-background reduction measures retained variation, not whether a halo looks objectionable. Full-precision values can slightly exceed display range before clipping; displayed quantized images and numerical measurements are related but not identical. Equal background-gradient reduction controls one important confound while leaving perceptual smoothness, color changes, and retained large structures unequal.
+
+\paragraph{Solver and baseline comparability.}
+The dense oracle and published example validate implementation, not a global optimum for the nonconvex $L_0$ objective. Spatial weighting changes the auxiliary threshold but retains the original quadratic FFT update; it is an adaptation rather than a new optimization algorithm. Periodic $L_0$ boundaries differ from reflected bilateral filtering, and TV-L1 is per-channel and 8-bit. Matching and interior measurements reduce some comparability issues but cannot eliminate these implementation differences.
+
+\paragraph{Scope and selection.}
+Twenty images broaden scene conditions but remain a small, selected, climbing-heavy sample. Scene grouping reduces repeated-frame dominance without creating independent observations. Images were inspected and parameters revised during exploration. No significance test, independent test-set claim, or population-level performance guarantee is justified. The fixed 16-pixel halo occupies a much larger relative area around a small athlete than a close-up; mask robustness likewise depends on subject scale. Strong-target coverage is conditional on the tested parameter ranges, and common-support selection can omit particularly difficult scenes.
+
+\paragraph{Practical interpretation.}
+Global $L_0$ is appropriate when a consistent whole-image stylization is desired. Composite is a strong simple choice for exact preservation of masked person pixels. Weighted $L_0$ provides intermediate person simplification with a jointly solved image, while soft weighting trades stronger exterior preservation for reduced sensitivity to boundary placement in the diagnostic cases. Neither the measurements nor the selected crops establish a consistent aesthetic advantage over composite.
+
+\section{Applications and Future Work}
+Selective sports illustration is a plausible use: simplify rock, foliage, or snow texture while choosing how much clothing, hand, and facial detail to retain. Editorial graphics could favor stronger foreground stylization; faithful photo editing could favor compositing. These are potential uses suggested by the outputs, not validated product performance.
+
+A focused follow-up would separate two preference questions---faithful preservation and stylized appearance---in a blinded comparison at matched background strength. Subject-size-normalized halos could test whether the fixed-radius behavior generalizes across scales. Separately reviewed person and equipment masks would expose omissions hidden by the current shared-mask metrics; confidence-aware penalties could then be tested against controlled annotation errors. Finally, sports video requires temporal consistency: independently applying the current method may cause mask and texture flicker. Any claimed benefit for pose estimation, tracking, or recognition would require a downstream experiment rather than inference from visual simplification.
 
 \section{Conclusion and Reproducibility}
-The original 2D solver is numerically consistent and reproduces the published example. In the selected sports photographs, mask-guided hard and soft penalties reduce person alteration at comparable measured background simplification. Soft protection retains more detail around the mask boundary, including some background texture. Its visual advantage over hard protection or compositing is image-dependent; compositing preserves the masked person exactly. The practical outcome is a controllable editing tradeoff, dependent on reliable masks and the desired appearance.
+The implemented two-dimensional solver is numerically consistent and reproduces three published outputs exactly after quantization. Across 20 sports photographs, spatial weighting provides controllable partial person stylization at matched distant-background simplification. The soft exterior transition retains additional nearby texture and reduces sensitivity to synthetic boundary shifts in four diagnostic scenes. These benefits have costs and depend on mask quality, scale, and the desired appearance. Exact person preservation is already achieved by compositing; the useful contribution of weighting is an adjustable editing objective rather than a universal quality improvement.
 
-Code and data are available at \url{https://github.com/Yinghui-HE/subject-aware-l0}. The repository includes nine processed inputs, fixed masks and provenance, the scene manifest, configuration, parameter/metric records, and reproduction scripts. The final run contains 541 core-method parameter outputs, 48 development ablations, and 108 target selections. The README provides commands to install dependencies, run tests, reproduce the published example, evaluate both splits, and regenerate all figures and full-precision outputs. Recorded versions are Python 3.12.14, NumPy 2.5.3, and OpenCV 5.0.0. SAM is needed only to regenerate masks; filtering uses the supplied masks.
+Code and data: \url{https://github.com/Yinghui-HE/subject-aware-l0}. The reproducible package supplies 20 processed inputs and masks, provenance, the scene manifest, parameter configuration, full-precision metric tables, and scripts for calibration, diagnostics, and figures. The full gallery shows all six methods on all 20 images. The main run has 1,453 parameter outputs and 240 target selections; diagnostics add 56 outputs. The README documents installation, the 42-test suite, author-example reproduction, experiment regeneration, and manual foreground/background control. Recorded core-run versions are Python 3.12.14, NumPy 2.5.3, and OpenCV 5.0.0. SAM is required only to regenerate masks, not to reproduce smoothing with supplied masks.
 
 {\small
 \begin{thebibliography}{9}
@@ -248,4 +317,16 @@ OpenCV documentation: Image filtering and denoising.
 Accessed December 9, 2026.
 \end{thebibliography}
 }
+
+\clearpage
+\onecolumn
+\appendix
+\section{Image Inventory}
+The 20 inputs below provide the context for the quantitative study. The repository gallery includes original and all six method outputs for every image at the 50\% target. Repeated scenes are grouped in the metric summaries; neither image count nor scene count should be interpreted as a representative sports-image benchmark.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth,height=.78\textheight,keepaspectratio]{figures/dataset_20.jpg}
+\caption{All 20 processed inputs. Names correspond to the released manifest. Nighttime, monochrome, indoor, forest, snow, and equipment-rich scenes extend the visual conditions, although climbing remains the dominant category.}
+\label{fig:inventory}
+\end{figure}
 \end{document}

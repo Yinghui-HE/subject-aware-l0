@@ -1,15 +1,14 @@
-# Final submission checklist
+# Submission checklist
 
-- [x] Implement the 2D L0/FFT solver and six core comparisons.
-- [x] Pass 42 numerical and pipeline tests; reproduce three published outputs exactly.
-- [x] Freeze nine sports inputs, reviewed masks, scene groups, and evaluation parameters.
-- [x] Rerun both splits: 541 core parameter outputs and 48 development ablations.
-- [x] Recompute shared-support, scene-balanced statistics and report matching failures.
-- [x] Review all six report pages, formal wording, numerical tables, and boundary crops.
-- [x] Update Overleaf and compile with zero errors.
-- [x] Include the GitHub hyperlink and complete reproduction commands.
-- [ ] Synchronize the final repository and publish its clean history.
-- [ ] Submit the report PDF on Canvas by Tuesday December 15 at 2pm.
+- [x] Implement 2D L0/FFT and six methods; validate the solver and published example.
+- [x] Evaluate 20 inputs with fixed masks and background-only calibration.
+- [x] Add foreground control, exterior-texture and mask-sensitivity diagnostics.
+- [x] Update approved closeups, quantitative tables, critical review and future work.
+- [x] Update Overleaf, compile and inspect the nine-page PDF.
+- [x] Include the public GitHub link, inputs, masks, metrics and reproduction commands.
+- [ ] Review the separate sketch prototype before extending formal experiments.
+- [ ] Submit the final PDF on Canvas.
 
-The report contains the repository hyperlink. The submission instructions allow
-this PDF instead of a code/data ZIP. Canvas submission remains a separate step.
+The rubric permits a repository/project-page link in the PDF instead of a
+code/data ZIP. A PDF containing the link is still required. Submission is separate
+from updating Overleaf or GitHub.

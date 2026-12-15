@@ -2,23 +2,42 @@
 
 Yinghui (Linda) He
 
-At comparable background simplification, how much do mask-guided L0 methods
-alter the person compared with global filtering and compositing?
+Can person and background simplification be controlled separately, and what
+costs do protection halos and mask errors introduce?
 
-## Completed work
+## Results
 
-- Original 2D L0/FFT implementation, checked by independent dense solves and
-  exact 8-bit reproduction of three author-published basketball outputs.
-- Six methods: global L0, hard L0, soft L0, composited L0, bilateral, and
-  per-channel TV-L1. Optional composited standard filters remain available.
-- Nine fixed photographs and reviewed person masks: five climbing, three skiing,
-  one mountain biking. Four development and five evaluation images; all skiing
-  frames count as one scene group. Earlier climbing images were already explored.
-- Background-only calibration at 50% and 70% reduction: 541 core parameter
-  outputs, 48 development ablations, 108 selected comparisons; 101 match within
-  five percentage points. The report excludes unmatched cases from shared-support
-  summaries and does not claim perceptual superiority over compositing.
-- 42 passing tests. See [protocol and results](docs/evaluation.md).
+- Original 2D L0/FFT implementation: independent dense-solve validation and
+  exact 8-bit reproduction of three author-published outputs.
+- Six methods on **20 photographs / 16 scene groups**: global L0, hard L0,
+  soft L0, composite L0, bilateral, and per-channel TV-L1.
+- Main foreground/background ratio **0.2**, exterior halo **16 pixels**.
+  Background-only calibration at 50% and 70% reduction; 1,453 parameter outputs,
+  240 selections, 237 matched. Equal scene weighting and shared image support.
+- Four-scene diagnostics add 56 outputs to examine foreground control and
+  synthetic mask erosion/dilation. This is an exploratory study, not an unseen test.
+- [Report PDF](report/Subject_Aware_L0_Report.pdf),
+  [protocol and limitations](docs/evaluation.md),
+  [full numerical summary](experiments/summary_20.csv).
+
+At the 50% target, person gradient reduction is 32.5% (global), 12.4% (hard),
+13.2% (soft), and 0% (composite). Near-background reduction is 54.4% (hard),
+44.1% (soft), and 28.2% (composite), at similar distant-background reduction.
+Weighting offers partial person stylization; soft protection retains extra
+nearby texture. Composite copies the person exactly. These are editing tradeoffs,
+not an aesthetic ranking. Imperfect masks and the climbing-heavy sample limit conclusions.
+
+![Approved hands and clothing closeups](report/figures/climbing_details.png)
+![Indoor and ski details](report/figures/sport_details.png)
+![All 20 inputs](report/figures/dataset_20.jpg)
+
+Browse [all 20 seven-column comparisons](experiments/gallery/index.html)
+(download the repository and open the HTML locally). Examples:
+
+![Whiskey Rail: original and six methods](experiments/gallery/outdoor_whiskey_rail_01.jpg)
+![Throng: original and six methods](experiments/gallery/outdoor_throng_01.jpg)
+![Stinger Left: original and six methods](experiments/gallery/outdoor_stinger_left_01.jpg)
+![Ski: original and six methods](experiments/gallery/ski_01.jpg)
 
 ## Install and test
 
@@ -31,34 +50,40 @@ python -m pip install -e '.[figures]'
 python -m unittest discover -s tests -v
 ```
 
-The nine processed inputs, masks, and provenance are in `data/final/` and are
-included in the repository. SAM and its checkpoint are not needed for filtering.
-Original high-resolution photos, model weights, and generated experiment outputs
-are excluded from Git. The candidate pool contains 44 eligible frames; only the selected
-nine are required to reproduce the report.
+The 20 processed inputs, fixed masks, overlays and provenance are in
+`data/final/` (nine) and `data/expanded/` (eleven). SAM/checkpoint is unnecessary
+for filtering. Original high-resolution photos and regenerated arrays are excluded
+from Git. Of 44 eligible candidate frames, these 20 enter the current study.
 
-## Reproduce report results
+## Reproduce the current report
 
-Use fresh output directories; runs refuse to overwrite existing results.
+Use a fresh output directory; the runner refuses to overwrite incompatible results.
+Run from the repository root:
 
 ```sh
 python scripts/run_paper_reproduction.py
-python scripts/run_evaluation.py --split dev --output outputs/evaluation_dev_calibrated
-python scripts/run_evaluation.py --split eval --output outputs/evaluation_eval
-python scripts/plot_evaluation.py
+python scripts/run_evaluation.py --manifest experiments/manifest_20.csv --config experiments/config_20.json --split eval --output experiments/results_20
+python experiments/analyze.py
+python experiments/diagnostics.py
+python experiments/figures.py
 ```
 
-The grid runs take longer than the tests. `--resume` continues an interrupted run
-with unchanged inputs/configuration/code; do not edit frozen input files in place.
-The plotting script expects the two output-directory names above. It writes
-`report/figures/` and an all-nine-image review gallery at
-`outputs/evaluation_review/index.html`. Open the HTML file in a local browser.
-Each run records versions, configuration, hashes, all grid metrics, matched CSVs,
-scene-balanced summaries, selected PNGs, and full-precision selected arrays.
+The runner records input hashes, versions, all grid metrics, matched selections
+and full-precision arrays. `--resume` continues an interrupted compatible run.
+The `eval` manifest label selects all 20 images; it does not imply unseen data.
+Analysis recomputes shared-support, equal-scene summaries; diagnostics use fixed
+original evaluation regions. Figures regenerate `report/figures/` and the gallery.
+Core numerical code is unchanged from the recorded run. Small platform/version
+rounding and runtime differences are possible.
 
-Compile `report/main.tex` using the included ICCV 2017 style files (pdfLaTeX twice,
-or Tectonic). Submit the report PDF, which contains the GitHub hyperlink. A code/data ZIP
-is an alternative allowed by the submission instructions. See [submission checklist](TASKS.md).
+Compile `report/main.tex` with the included ICCV 2017 style using pdfLaTeX twice,
+Tectonic, or Overleaf. The checked PDF was compiled on Overleaf. Submit the PDF
+with its GitHub hyperlink; the rubric permits this repository instead of a code/data
+ZIP. See [submission checklist](TASKS.md).
+
+The older `data/manifest.csv`, `configs/evaluation.json`, and
+`scripts/plot_evaluation.py` describe the historical nine-image pilot; use the
+commands above for the current report. See [evaluation details](docs/evaluation.md).
 
 ## Run another photograph
 
@@ -98,8 +123,8 @@ replace the strength-matched evaluation configuration.
 | `src/subject_aware_l0/baselines.py` | Bilateral, TV-L1 and compositing |
 | `src/subject_aware_l0/metrics.py` | Person, background and boundary proxies |
 | `scripts/run_evaluation.py` | Parameter grids, calibration and aggregation |
-| `scripts/plot_evaluation.py` | Report figures and review gallery |
-| `data/manifest.csv`, `configs/evaluation.json` | Frozen inputs/splits and protocol |
+| `experiments/figures.py` | Current report figures and 20-image gallery |
+| `experiments/manifest_20.csv`, `experiments/config_20.json` | Current inputs/groups and protocol |
 | `data/final_mask_review.csv` | Mask corrections and limitations |
 | `report/main.tex` | Current report source |
 
