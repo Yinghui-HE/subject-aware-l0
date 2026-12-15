@@ -1,0 +1,251 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{iccv}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[breaklinks=true,colorlinks,bookmarks=false]{hyperref}
+\iccvfinalcopy
+\def\iccvPaperID{}
+\def\httilde{\mbox{\tt\raisebox{-.5ex}{\symbol{126}}}}
+\pagestyle{plain}
+
+\begin{document}
+\title{Subject-Aware $L_0$ Smoothing for Sports Photographs}
+\author{Yinghui (Linda) He\\Harvard University\\COMPSCI 2831: Advanced Computer Vision}
+\maketitle
+
+\begin{abstract}
+Sports photographs combine textured backgrounds with athletes whose small details should remain visible. We implement the $L_0$ gradient-minimization solver of Xu et al. and study a spatially weighted adaptation guided by fixed person masks. The solver agrees with independent dense solves and exactly reproduces three author-published 8-bit outputs. Nine climbing, skiing, and mountain-biking photographs are compared using six methods and background-only strength calibration. At the 50\% background-gradient-reduction target, scene-balanced person RGB MAE is 0.0333 for global $L_0$, 0.0141 for hard protection, and 0.0097 for soft protection on five evaluation images in three scene groups. Compositing has zero person error by construction. These results support reduced person alteration relative to global smoothing, but do not establish perceptual superiority over compositing. Mask errors, restricted calibration ranges, and prior exploration of climbing images limit the conclusions.
+\end{abstract}
+
+\section{Introduction}
+Sports image simplification involves a selective editing objective. A climbing photograph may benefit from removing distracting rock texture or foliage, while preserving an athlete's fingers, shoe edges, clothing, and contact with the rock. Uniform smoothing has no explicit indication of which of these structures matters to the viewer. A small subject detail can therefore be altered even when a larger background structure remains.
+
+Xu et al.\ \cite{xu2011} address image simplification by penalizing the number of locations with nonzero gradients. The method can remove low-amplitude variation while retaining prominent discontinuities. This project first implements its core optimization from scratch using NumPy and then adapts its gradient penalty to a fixed subject-protection map.
+
+The research question is: \emph{at comparable background simplification, what tradeoffs do hard protection, soft protection, and post-processing compositing introduce in person detail and boundary appearance?} The investigation concerns a practical application and controlled comparison; it treats spatial weighting as an application-specific adaptation of the original solver. Hard versus soft protection, compositing artifacts, thin structures, and mask failures provide specific aspects to evaluate. The analysis separates numerical fidelity, person preservation, and visual quality.
+
+\section{Background and Related Work}
+\subsection{Context of the original method}
+Before the 2011 $L_0$ method, edge-preserving smoothing was already central to computational photography. Bilateral filtering combines spatial proximity with intensity or color similarity, reducing averaging across strong image differences\ \cite{tomasi1998}. Its local weighting makes it a useful, relatively simple baseline, but retaining an edge does not by itself identify a semantically important subject.
+
+Optimization-based alternatives offer a different way to control detail. Farbman et al.\ \cite{farbman2008} use weighted least squares for edge-preserving, multiscale base/detail decomposition. Total-variation regularization penalizes gradient magnitude and promotes spatially simple images\ \cite{rudin1992}. These methods provide the historical context for the distinction emphasized by Xu et al.: penalizing the \emph{presence} of a gradient rather than its magnitude. Once a gradient remains nonzero, the $L_0$ count does not add a larger cost merely because the edge has greater contrast. This differs from magnitude-based penalties, although reconstruction fidelity and the approximate solver still affect the output.
+
+The contribution of the original work is both an image-simplification objective and an efficient alternating solver for its discrete gradient-count term. The solver does not establish a global optimum for the original nonconvex problem. Preserving a prominent intensity change also does not guarantee preservation of every object of interest.
+
+\subsection{Subject guidance in this project}
+Pretrained Segment Anything (SAM ViT-B)\ \cite{kirillov2023} supplies prompted masks without retraining. The target is the main person and worn gear, excluding bystanders, bicycles, skis, and poles. Masks were inspected at the working resolution and with original-resolution subject crops. Three crop refinements were retained. Bounded interior holes were filled in one climbing mask, an extended arm was added to another using a manually traced polygon, and ski-tip pixels were removed below the boots in one image. All edits and prompts are recorded. The resulting masks are fixed editing inputs, not ground-truth annotations, and thin boundaries remain uncertain.
+
+\section{Methods}
+\subsection{Original $L_0$ objective}
+Let $I_p\in\mathbb{R}^3$ denote the input RGB value at pixel $p$, and let $S_p$ be the output. Inputs are display RGB normalized to $[0,1]$, without conversion to linear radiance. Define $D_x$ and $D_y$ as forward differences with periodic boundaries. The global objective is
+\begin{equation}
+ E(S)=\sum_p\|S_p-I_p\|_2^2+\lambda C(S),
+ \label{eq:global}
+\end{equation}
+where
+\begin{equation}
+ C(S)=\sum_p\mathbf{1}\!\left[\|(D_xS)_p\|_2^2+\|(D_yS)_p\|_2^2>0\right].
+ \label{eq:count}
+\end{equation}
+Both difference directions and all three color channels contribute to a single count at each pixel. Larger $\lambda$ increases the cost of retaining nonzero gradients; the exact output depends on the image and optimization trajectory.
+
+\subsection{Alternating optimization}
+Auxiliary RGB gradient fields $h$ and $v$ separate the discrete penalty from the image update. The split objective is
+\begin{equation}
+ \begin{aligned}
+ E_\beta(S,h,v)={}&\|S-I\|_2^2+\lambda C(h,v)\\
+ &+\beta\big(\|D_xS-h\|_2^2+\|D_yS-v\|_2^2\big).
+ \end{aligned}
+ \label{eq:split}
+\end{equation}
+For fixed $S$, each auxiliary gradient pair is either retained or set to zero. Write $g_p=\|(D_xS)_p\|_2^2+\|(D_yS)_p\|_2^2$. The implemented update is
+\begin{equation}
+ (h_p,v_p)=
+ \begin{cases}
+ (0,0),& g_p<\lambda/\beta,\\
+ ((D_xS)_p,(D_yS)_p),&\text{otherwise}.
+ \end{cases}
+ \label{eq:threshold}
+\end{equation}
+Intuitively, deleting a gradient incurs its squared approximation error, whereas retaining it incurs the count penalty. The update chooses the cheaper alternative. The strict inequality follows the attributed MATLAB reference source; at exact equality both choices minimize this auxiliary subproblem.
+
+For fixed $h,v$, the image update is a quadratic problem:
+\begin{equation}
+ (\mathrm{Id}+\beta D^{\mathsf T}D)S=I+\beta D^{\mathsf T}(h,v),
+ \label{eq:normal}
+\end{equation}
+where $D=(D_x,D_y)$. Periodic differences make this system diagonal in the Fourier domain. With $\mathcal{F}$ denoting the 2D FFT, the implementation computes
+\begin{equation}
+ S=\mathcal{F}^{-1}\!\left[
+ \frac{\mathcal{F}(I)+\beta\mathcal{F}(D^{\mathsf T}(h,v))}
+ {1+\beta\big(|\widehat D_x|^2+|\widehat D_y|^2\big)}\right].
+ \label{eq:fft}
+\end{equation}
+FFT diagonalizes the periodic difference system, allowing pointwise division at each frequency followed by an inverse transform. It solves the quadratic update within the alternating algorithm; the retained gradients are recomputed each iteration. We use NumPy's FFT routines, initialize $S=I$ and $\beta=2\lambda$, double $\beta$, and stop at $\beta\ge10^5$. Results remain floating point until image export.
+
+\subsection{Spatially varying protection}
+For a binary subject mask $M$, the hard protection map is $P=M$. For soft protection with radius $r>0$, subject pixels remain at 1 and exterior pixels receive
+\begin{equation}
+ P_p=\max\!\left(1-\frac{d(p,M)}{r},0\right),\qquad p\notin M,
+ \label{eq:soft}
+\end{equation}
+where $d(p,M)$ is the Euclidean distance to the nearest subject-pixel center at the processing resolution. The local penalty is
+\begin{equation}
+ \lambda_p=(1-P_p)\lambda_{\mathrm{bg}}+P_p\lambda_{\mathrm{fg}},
+ \qquad \lambda_{\mathrm{fg}}<\lambda_{\mathrm{bg}}.
+ \label{eq:weights}
+\end{equation}
+Replacing $\lambda C(S)$ by the weighted count gives a spatial threshold $\lambda_p/\beta$ in Eq.~\ref{eq:threshold}. The quadratic FFT update is unchanged because the weights multiply the auxiliary count, not the quadratic coupling. The default initial beta is twice the maximum local penalty; an explicit shared initial beta can hold the continuation schedule fixed across comparisons.
+
+Here, ``soft'' refers only to the exterior transition: both maps have $P_p=1$ and $\lambda_p=\lambda_{\mathrm{fg}}$ throughout the subject. For example, at the pilot setting, $\lambda_{\mathrm{fg}}=0.001$, $\lambda_{\mathrm{bg}}=0.02$, and $r=16$ pixels. Hard protection jumps immediately to the background penalty; soft protection increases toward it across the exterior band. Any smoothing inside the subject arises from the nonzero foreground penalty and the coupled optimization, not from the exterior taper. The halo reduces the abrupt parameter change but may preserve unwanted background texture; its benefit is an experimental question. A pixel's weight applies to its outgoing forward differences, so the exact mask interface also depends on which endpoint anchors each difference. Neither hard nor soft protection constrains subject pixels to remain identical to $I$: the image update is spatially coupled, even when a local penalty is zero.
+
+\subsection{Baselines and implementation}
+The six core comparisons are global $L_0$, hard-weighted $L_0$, soft-weighted $L_0$, composited $L_0$, bilateral filtering, and per-channel TV-L1. Composited bilateral and TV-L1 are available as optional controls for shared mask access. For any globally smoothed image $B$, the common compositing rule is
+\begin{equation}
+ S^{\mathrm{comp}}_p=P_p I_p+(1-P_p)B_p.
+ \label{eq:composite}
+\end{equation}
+The same soft map is used across compositing baselines. This control tests whether an apparent advantage comes simply from access to a mask. It preserves original subject pixels exactly where $P=1$, but may retain a visible halo outside the subject.
+
+Bilateral filtering uses OpenCV on float32 RGB, with color sigma in normalized intensity units, spatial sigma in processed pixels, and an explicit window diameter. Its reflected boundary differs from periodic $L_0$. OpenCV TV-L1\ \cite{opencv} operates on rounded uint8 channels independently, then converts back to normalized floating values. This introduces 8-bit quantization and is not a joint vector-color TV solver. Its fidelity parameter is not numerically comparable to $L_0$ lambda. The project implements the $L_0$ solver and weighting in NumPy; standard-filter baselines use OpenCV.
+
+\section{Evaluation Protocol}
+\subsection{Data and comparison design}
+From 44 eligible candidate frames, we select nine photographs by scene, lighting, subject scale, occlusion, and color content: five climbing, three skiing, and one mountain-biking image. Four development images cover desert climbing, indoor climbing, a climbing close-up, and cycling. Five evaluation images cover crowded desert climbing, forest climbing, and skiing. All three ski images form one conservative group because exact capture sessions are unspecified. There are four development and three evaluation groups. Earlier climbing images were already inspected in exploratory comparisons; the evaluation split is therefore not an independent held-out test set.
+
+Inputs are RGB PNGs, resized with area interpolation to maximum side 640. All methods use identical inputs and aligned masks. The formal default is $\lambda_{\rm fg}=0.05\lambda_{\rm bg}$ and $r=16$ pixels, retained from the pilot rather than selected by evaluation quality. Development ablations use ratios $\{0,0.05,0.2\}$ and radii $\{0,8,16,32\}$ at $\lambda_{\rm bg}=0.02$; radius zero denotes hard protection.
+
+The initial $L_0$ grid is $\{0.0005,0.002,0.005,0.01,0.02,0.05\}$. Bilateral color sigmas are $\{0.03,0.06,0.12,0.24,0.48,0.96\}$ with diameter 31 and spatial sigma 10. TV-L1 fidelities are $\{0.15,0.3,0.5,0.8,1.2,2,3\}$ with 100 iterations. Parameters are not comparable across methods. Instead, the targets are 50\% and 70\% background-gradient reduction. After the coarse development grid revealed missed targets, the protocol was fixed to allow up to four geometric-midpoint refinements within a bracketing parameter interval. This calibration uses only the background metric on each image, never person error or visual preference. $L_0$ variants are rerun at the refined global strengths. A nearest result more than five percentage points from its target is marked unmatched; no out-of-range extrapolation is used.
+
+\subsection{Measurements and interpretation}
+Subject deviation is measured by RGB MAE and RMSE inside the fixed mask, with separate interior and boundary-band measurements. Background detail is the mean RGB difference across neighboring background pixels:
+\begin{equation}
+ G_B(S)=\frac{1}{|\mathcal{E}_B|}\sum_{(p,q)\in\mathcal{E}_B}\|S_p-S_q\|_2,
+ \label{eq:detail}
+\end{equation}
+where both endpoints must lie outside a shared subject-exclusion region. The exclusion distance must cover the widest halo being compared. Horizontal and vertical edges are included without periodic wrap-around. Background reduction is $1-G_B(S)/G_B(I)$ when the denominator is nonzero; empty regions and undefined ratios are recorded explicitly.
+
+These are complementary proxies, not ground-truth editing quality. Compositing attains zero subject deviation by construction, and a constant background can maximize detail reduction while destroying useful scene structure. Enlarged views of hands, feet, equipment, contact points, mask failures, and image borders are therefore necessary. Within each target, all six methods are averaged on the same eligible images. Images are first averaged within scene, then scenes receive equal weight. This avoids giving the three skiing frames three independent scene votes. Boundary MAE uses an eight-pixel band; background measurements exclude a 32-pixel subject neighborhood. Lower boundary error alone does not prove fewer halos.
+
+\section{Results and Discussion}
+\subsection{Numerical correctness}
+The retained suite contains 42 tests of the solver, metrics, and photograph pipeline. An independent oracle constructs periodic difference matrices and solves Eq.~\ref{eq:normal} directly. Across nine small-image full-schedule comparisons, the maximum absolute difference from the FFT solver is $1.034\times10^{-11}$. Other checks cover constant preservation, zero-penalty identity, scalar/constant-map equivalence, and joint RGB thresholding. These establish numerical consistency, not perceptual superiority.
+
+\subsection{Published two-dimensional example}
+We reproduce the basketball image from Fig.~7 of Xu et al.~\cite{xu2011}, using the unchanged $358\times270$ input and reference PNGs from the authors' companion website. With periodic boundaries, $\beta_0=2\lambda$, $\kappa=2$, and $\beta_{\max}=10^5$, our exported 8-bit outputs match the published PNG pixels exactly at $\lambda\in\{0.005,0.015,0.02\}$: mean and maximum absolute pixel errors are zero for all three settings. Figure~\ref{fig:paper-reproduction} shows $\lambda=0.015$, the setting in the paper. This verifies a published 2D example after quantization; it does not establish equality of unavailable MATLAB floating-point arrays or superiority of subject protection. Input/reference hashes and a reproducible check are saved with the code.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/paper_reproduction.png}
+\caption{Basketball reproduction at $\lambda=0.015$: input, author-published output, and our output. The two decoded output PNGs are pixel-identical. Input and reference: Xu et al.~\cite{xu2011}, companion image-smoothing examples.}
+\label{fig:paper-reproduction}
+\end{figure}
+
+\subsection{Matched-strength comparisons}
+The calibrated development run has 47 of 48 image--method--target selections within tolerance; TV-L1 fails to reach the 70\% target on the indoor image. Evaluation has 54 of 60 selections within tolerance. All five evaluation images qualify for common-support comparison at 50\%. At 70\%, TV-L1 on Cirque du Soleil and five methods on the open-slope ski image are unmatched; the six-method table therefore uses three images in two groups at that target. In particular, the strongest tested $L_0$ on the open slope reaches only 46.5\% reduction. This case is excluded from the 70\% common-support summary because it lies outside the calibrated range.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Method & MAE at 50\% & MAE at 70\%\\
+\midrule
+Global $L_0$ & 0.0333 & 0.0583\\
+Hard $L_0$ & 0.0141 & 0.0269\\
+Soft $L_0$ & 0.0097 & 0.0198\\
+Composite $L_0$ & 0.0000 & 0.0000\\
+Bilateral & 0.0383 & 0.0651\\
+TV-L1 & 0.0174 & 0.0372\\
+\bottomrule
+\end{tabular}
+\caption{Person RGB MAE on common matched images, averaged equally by scene. The 50\% column uses five images/three scenes; 70\% uses three images/two scenes. The columns therefore have different support. Composite error is zero by construction, not evidence of best perceptual quality.}
+\label{tab:matched}
+\end{table}
+
+At 50\%, actual scene-balanced reductions are 49.1\% for the $L_0$ variants, 50.2\% for bilateral, and 49.9\% for TV-L1. Table~\ref{tab:matched} and Fig.~\ref{fig:tradeoff} quantify the expected reduction in person alteration when the foreground gradient penalty is lowered. Soft protection changes person pixels less than hard protection in these aggregate results. However, compositing remains the strongest identity-preserving control: it exactly copies the person and has lower boundary-band MAE (0.0048) than soft $L_0$ (0.0157) at 50\%. These metrics do not establish that integrated optimization improves upon simple compositing.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/strength_tradeoff.pdf}
+\caption{Measured background simplification and person deviation at two calibration targets, with equal scene weighting and shared image support across methods. The lower-error composite result follows its construction. Target-specific sample counts are shown because matching failures reduce the 70\% comparison.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\subsection{Visual comparison and protection sensitivity}
+Figure~\ref{fig:visual} uses two matched cases: Whiskey Rail from development and Ski 01 from evaluation. At the stronger target, global $L_0$ simplifies the climber's face, hands, and clothing as well as the rock. Hard and soft protection retain more of those details; the composite preserves their original appearance. In the ski crop, clothing and face details similarly separate the masked methods from global filtering. Bilateral averaging and per-channel TV-L1 produce visibly different textures even at similar background-gradient reduction. Thus one matched scalar does not make the outputs perceptually equivalent, and a globally simplified appearance can still be desirable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/visual_comparison.png}
+\caption{Person crops from Whiskey Rail (development, top) and Ski 01 (evaluation, bottom), at the 70\% target. Left to right: original, global $L_0$, hard $L_0$, soft $L_0$, composite $L_0$, bilateral, and TV-L1. Every method in each row satisfies the matching tolerance. Crops are identical across methods within each row. Full images and all nine comparisons are retained in the review gallery.}
+\label{fig:visual}
+\end{figure*}
+
+Figure~\ref{fig:boundary} isolates boundary behavior in two development images at the 70\% target. Near the cyclist's legs and frame, hard protection suppresses more exterior texture, whereas soft protection retains detail in the transition band. A similar difference appears below the climbing shoe and beside the hold. Composite and soft outputs are often visually similar; the former preserves original subject texture exactly, while the latter still simplifies some person detail. These examples illustrate a tradeoff in local texture continuity, not a consistent visual ranking.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/boundary_comparison.png}
+\caption{Boundary detail in mountain biking (top) and indoor climbing (bottom). The three displayed methods meet the 70\% background-reduction target. Identical $100\times100$ crops are displayed without sharpening. These development crops were selected to expose visible hard--soft differences; they are illustrative rather than representative estimates of visual quality. The green overlay shows the fixed person mask.}
+\label{fig:boundary}
+\end{figure*}
+
+The four development images provide 48 protection-ablation outputs. At foreground/background ratio 0.05, increasing the halo from zero to 16 pixels reduces mean person MAE from 0.0167 to 0.0123; at 32 pixels it is 0.0101 (Fig.~\ref{fig:ablation}). A lower foreground penalty also reduces person deviation. This predictable tendency is not an optimization criterion by itself: a wider halo preserves more surrounding background, and zero deviation can be obtained by copying the subject. The default 0.05/16 setting is retained, without claiming it is optimal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/protection_ablation.pdf}
+\caption{Development sensitivity at fixed $\lambda_{\rm bg}=0.02$, averaged over four images in four scenes. Radius zero is hard protection. Curves measure person alteration, not perceptual quality or equipment preservation.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Limitations}
+Mask quality is a central limitation: hair strands, shirt interiors, fingers, boots, and contact points retain uncertainty. Missed person pixels can be strongly smoothed, while false positives preserve unwanted background. Small manual corrections are part of the supplied editing inputs; this is not a fully automatic system or a segmentation-accuracy benchmark. Equipment lies outside the person-mask definition, so person metrics do not establish ski, pole, or bicycle preservation. All mask-dependent methods share the same potential errors.
+
+The sample is small and partly previously explored. Ski frames are correlated; grouping reduces but does not eliminate dataset bias. Strong-target failures expose limitations of the chosen parameter range, not proofs that a method can never reach that strength. The masks also define the measurement regions, so no independent ground truth validates semantic boundaries. Boundary MAE and gradient reduction cannot by themselves detect all halos or assess aesthetics. Periodic $L_0$ boundaries differ from reflected bilateral boundaries, and TV-L1 uses 8-bit, per-channel processing. No user study, learned aesthetic metric, or statistical generalization claim is made.
+
+\section{Conclusion and Reproducibility}
+The original 2D solver is numerically consistent and reproduces the published example. In the selected sports photographs, mask-guided hard and soft penalties reduce person alteration at comparable measured background simplification. Soft protection retains more detail around the mask boundary, including some background texture. Its visual advantage over hard protection or compositing is image-dependent; compositing preserves the masked person exactly. The practical outcome is a controllable editing tradeoff, dependent on reliable masks and the desired appearance.
+
+Code and data are available at \url{https://github.com/Yinghui-HE/subject-aware-l0}. The repository includes nine processed inputs, fixed masks and provenance, the scene manifest, configuration, parameter/metric records, and reproduction scripts. The final run contains 541 core-method parameter outputs, 48 development ablations, and 108 target selections. The README provides commands to install dependencies, run tests, reproduce the published example, evaluate both splits, and regenerate all figures and full-precision outputs. Recorded versions are Python 3.12.14, NumPy 2.5.3, and OpenCV 5.0.0. SAM is needed only to regenerate masks; filtering uses the supplied masks.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{xu2011}
+L. Xu, C. Lu, Y. Xu, and J. Jia.
+Image smoothing via $L_0$ gradient minimization.
+\emph{ACM Transactions on Graphics}, 30(6), Article 174, 2011.
+doi:10.1145/2024156.2024208. Companion results: \url{https://www.cse.cuhk.edu.hk/~leojia/projects/L0smoothing/ImageSmoothing.htm}.
+
+\bibitem{tomasi1998}
+C. Tomasi and R. Manduchi.
+Bilateral filtering for gray and color images.
+In \emph{ICCV}, pp. 839--846, 1998.
+
+\bibitem{farbman2008}
+Z. Farbman, R. Fattal, D. Lischinski, and R. Szeliski.
+Edge-preserving decompositions for multi-scale tone and detail manipulation.
+\emph{ACM Transactions on Graphics}, 27(3), 2008.
+
+\bibitem{rudin1992}
+L. I. Rudin, S. Osher, and E. Fatemi.
+Nonlinear total variation based noise removal algorithms.
+\emph{Physica D}, 60:259--268, 1992.
+
+\bibitem{kirillov2023}
+A. Kirillov, E. Mintun, N. Ravi, et al.
+Segment Anything.
+In \emph{ICCV}, 2023. arXiv:2304.02643.
+
+\bibitem{opencv}
+OpenCV contributors.
+OpenCV documentation: Image filtering and denoising.
+\url{https://docs.opencv.org/4.x/}.
+Accessed December 9, 2026.
+\end{thebibliography}
+}
+\end{document}
